@@ -1,5 +1,18 @@
 {% extends "admin/base_admin.html" %}
 {% block content %}
+{% macro arrows(table, item, loop) %}
+<div class="arrows">
+  <form method="post" action="{{ url_for('move_item', table=table, item_id=item.id, direction='up') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="arrow" type="submit" aria-label="Monter" {{ 'disabled' if loop.first }}>▲</button>
+  </form>
+  <form method="post" action="{{ url_for('move_item', table=table, item_id=item.id, direction='down') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="arrow" type="submit" aria-label="Descendre" {{ 'disabled' if loop.last }}>▼</button>
+  </form>
+</div>
+{% endmacro %}
+
 <h1 style="font-size: 36px">Panel admin</h1>
 {% if not cloudinary_ready %}
 <div class="warn">Cloudinary n'est pas encore configuré : l'envoi d'images ne marchera pas. Ajoute les variables CLOUDINARY_* dans Render.</div>
@@ -18,6 +31,7 @@
   <div>
     {% for c in clients %}
     <div class="row">
+      {{ arrows('clients', c, loop) }}
       <div class="thumb">{% if c.logo_url %}<img src="{{ c.logo_url }}" alt="">{% else %}{{ c.name[:2]|upper }}{% endif %}</div>
       <strong style="flex: 1 1 160px">{{ c.name }}</strong>
       <form method="post" action="{{ url_for('client_logo', cid=c.id) }}" enctype="multipart/form-data" style="display: flex; gap: 8px; flex-wrap: wrap">
@@ -54,6 +68,7 @@
   <div>
     {% for p in projects %}
     <div class="row">
+      {{ arrows('projects', p, loop) }}
       <div class="thumb">{% if p.logo_url %}<img src="{{ p.logo_url }}" alt="">{% else %}{{ p.name[:2]|upper }}{% endif %}</div>
       <div style="flex: 1 1 240px"><strong>{{ p.name }}</strong><br><span class="muted" style="font-size: 14px">{{ p.kind }} · Via {{ p.via or '—' }}{% if not p.description_en %} · <span style="color: #E8C27A">traduction EN manquante</span>{% endif %}</span></div>
       <form method="post" action="{{ url_for('delete_item', table='projects', item_id=p.id) }}" onsubmit='return confirm({{ ("Supprimer " ~ p.name ~ " ?")|tojson }})'>
@@ -100,6 +115,7 @@
   <div>
     {% for g in gallery %}
     <div class="row">
+      {{ arrows('gallery', g, loop) }}
       <div class="thumb">{% if g.kind == 'photo' %}<img src="{{ g.url }}" alt="" style="object-fit: cover">{% else %}▶{% endif %}</div>
       <div style="flex: 1 1 240px"><strong>{{ 'Photo' if g.kind == 'photo' else 'Vidéo' }}</strong><br><span class="muted" style="font-size: 14px">{{ g.caption or g.url }}</span></div>
       <form method="post" action="{{ url_for('delete_item', table='gallery', item_id=g.id) }}" onsubmit='return confirm("Supprimer cet élément ?")'>
