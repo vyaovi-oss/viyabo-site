@@ -104,7 +104,7 @@ def query(sql, params=(), one=False, commit=False):
             try:
                 conn = _shared_conn()
                 with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-                    cur.execute(sql, params)
+                    cur.execute(sql, params or None)
                     rows = None if commit else [dict(r) for r in cur.fetchall()]
                 break
             except (psycopg2.OperationalError, psycopg2.InterfaceError):
@@ -700,9 +700,9 @@ def inject_lang():
     socials = {}
     if not request.path.startswith("/admin"):
         try:
-            socials = {r["key"][7:]: r["value"] for r in query(
-                "SELECT key, value FROM settings WHERE key LIKE 'social_%'")}
-        except Exception:
+            socials = {k[7:]: v for k, v in get_settings().items() if k.startswith("social_")}
+        except Exception as e:
+            app.logger.warning("Réseaux sociaux non chargés : %s", e)
             socials = {}
     return {"lang": lang, "_": tr, "L": L, "pick": pick, "date_fmt": date_fmt, "socials": socials,
             "alt_fr": alt.get("fr"), "alt_en": alt.get("en"), "SITE_URL": SITE_URL}
