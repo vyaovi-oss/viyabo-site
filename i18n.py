@@ -70,7 +70,7 @@ T = {
         "post_cta_btn": "Discuter sur WhatsApp", "read_also": "À lire aussi",
         # Contact
         "contact_title": "Contact", "based_in": "Basé à", "based_val": "Dakar, Sénégal · Lomé, Togo",
-        "email_soon": "Bientôt : contact@viyabo.me",
+        "write_email": "Envoyer un email →",
         "write_whatsapp": "Écrire sur WhatsApp →", "see_github": "Voir mon GitHub →",
         # 404
         "nf_title": "Page", "nf_title2": "introuvable.",
@@ -142,7 +142,7 @@ T = {
         "post_cta_text": "Influence, advertising, content: let's talk about your brand.",
         "post_cta_btn": "Chat on WhatsApp", "read_also": "Read also",
         "contact_title": "Contact", "based_in": "Based in", "based_val": "Dakar, Senegal · Lomé, Togo",
-        "email_soon": "Coming soon: contact@viyabo.me",
+        "write_email": "Send me an email →",
         "write_whatsapp": "Message me on WhatsApp →", "see_github": "See my GitHub →",
         "nf_title": "Page", "nf_title2": "not found.",
         "nf_lead": "This page doesn't exist or has been moved.", "nf_btn": "Back to home",
