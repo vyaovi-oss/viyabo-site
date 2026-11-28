@@ -52,6 +52,15 @@
 {% block content %}{% endblock %}
 </main>
 
-<footer class="footer">{{ _('footer') }}</footer>
+<footer class="footer">
+  <div class="footer-inner">
+    <a class="logo" href="{{ L('home') }}" aria-label="VIYABO">
+      {% include "_logo_icon.html" %}
+      <span class="logo-text"><span class="gold-text">VIYABO</span><span class="gold-bar"></span></span>
+    </a>
+    {% include "_socials.html" %}
+  </div>
+  <p>{{ _('footer') }}</p>
+</footer>
 </body>
 </html>

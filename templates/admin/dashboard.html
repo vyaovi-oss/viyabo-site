@@ -18,6 +18,19 @@
 <div class="warn">Cloudinary n'est pas encore configuré : l'envoi d'images ne marchera pas. Ajoute les variables CLOUDINARY_* dans Render.</div>
 {% endif %}
 
+<!-- ============ RÉSEAUX SOCIAUX ============ -->
+<section id="reseaux" class="admin-box">
+  <h2>Réseaux sociaux (pied de page)</h2>
+  <p class="muted" style="font-size: 14px">Colle le lien complet de chaque profil. Laisse vide pour cacher l'icône. WhatsApp et l'email sont déjà affichés automatiquement.</p>
+  <form method="post" action="{{ url_for('save_socials') }}" class="form-grid">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% for key, label in socials_list %}
+    <label>{{ label }}<input name="{{ key }}" value="{{ settings.get('social_' ~ key, '') }}" placeholder="https://..."></label>
+    {% endfor %}
+    <button type="submit">Enregistrer</button>
+  </form>
+</section>
+
 <!-- ============ MES ENTREPRISES ============ -->
 <section id="entreprises" class="admin-box">
   <h2>Mes entreprises (logos)</h2>

@@ -391,7 +391,7 @@ def admin_home():
         clients=query(f"SELECT * FROM clients ORDER BY {ORDERS['clients']}"),
         gallery=query(f"SELECT * FROM gallery ORDER BY {ORDERS['gallery']}"),
         posts=query("SELECT * FROM posts ORDER BY created_at DESC, id DESC"),
-        settings=get_settings(), companies=COMPANIES,
+        settings=get_settings(), companies=COMPANIES, socials_list=SOCIALS,
         cloudinary_ready=CLOUDINARY_READY,
     )
 
@@ -481,6 +481,29 @@ def company_logo(company):
             set_setting(f"logo_{company}", logo)
             flash(f"Logo {COMPANIES[company]} mis à jour.")
     return redirect(url_for("admin_home") + "#entreprises")
+
+
+SOCIALS = [("linkedin", "LinkedIn"), ("instagram", "Instagram"), ("tiktok", "TikTok"),
+           ("facebook", "Facebook"), ("youtube", "YouTube"), ("x", "X (Twitter)")]
+
+
+@app.route("/admin/socials", methods=["POST"])
+@admin_required
+def save_socials():
+    bad = []
+    for key, label in SOCIALS:
+        url = (request.form.get(key) or "").strip()
+        if url and not url.startswith(("https://", "http://")):
+            url = "https://" + url
+        if url and not re.match(r"^https?://[^\s<>\"']+$", url):
+            bad.append(label)
+            continue
+        if url:
+            set_setting(f"social_{key}", url)
+        else:
+            query("DELETE FROM settings WHERE key=?", (f"social_{key}",), commit=True)
+    flash("Liens non valides : " + ", ".join(bad) if bad else "Réseaux sociaux enregistrés.")
+    return redirect(url_for("admin_home") + "#reseaux")
 
 
 def next_position(table):
@@ -674,7 +697,14 @@ app.jinja_env.globals["ASSET_V"] = ASSET_V
 def inject_lang():
     lang = g.get("lang", "fr")
     alt = g.get("alt") or {}
-    return {"lang": lang, "_": tr, "L": L, "pick": pick, "date_fmt": date_fmt,
+    socials = {}
+    if not request.path.startswith("/admin"):
+        try:
+            socials = {r["key"][7:]: r["value"] for r in query(
+                "SELECT key, value FROM settings WHERE key LIKE 'social_%'")}
+        except Exception:
+            socials = {}
+    return {"lang": lang, "_": tr, "L": L, "pick": pick, "date_fmt": date_fmt, "socials": socials,
             "alt_fr": alt.get("fr"), "alt_en": alt.get("en"), "SITE_URL": SITE_URL}
 
 

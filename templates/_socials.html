@@ -1,0 +1,27 @@
+{# Icônes des réseaux sociaux (n'affiche que ceux remplis dans le panel admin) #}
+{% set icons = {
+  "linkedin": '<path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4v15h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-7.1c0-1.69-.03-3.87-2.36-3.87-2.36 0-2.72 1.84-2.72 3.75V23h-4V8z"/>',
+  "instagram": '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/>',
+  "tiktok": '<path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>',
+  "facebook": '<path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H6v4h3v9h4v-9h3l1-4h-4V9c0-.55.45-1 1-1z"/>',
+  "youtube": '<path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/>',
+  "x": '<path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.5 22H2.4l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20z"/>',
+  "whatsapp": '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1z"/><path fill="currentColor" d="M9.2 7.6c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .5-.1.6l-.6.7c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .4-.1 1.2-.6 1.7-.6.5-1.6.8-2.9.3-1.6-.6-3-1.8-4-3.2-.8-1.1-1.1-2.1-.9-2.9.2-.9.9-1.6 1.2-1.6z"/>',
+  "email": '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+} %}
+{% set labels = {"linkedin": "LinkedIn", "instagram": "Instagram", "tiktok": "TikTok", "facebook": "Facebook", "youtube": "YouTube", "x": "X (Twitter)", "whatsapp": "WhatsApp", "email": "Email"} %}
+<div class="socials">
+  {% for key in ["linkedin", "instagram", "tiktok", "facebook", "youtube", "x"] %}
+    {% if socials.get(key) %}
+    <a href="{{ socials[key] }}" target="_blank" rel="noopener" aria-label="{{ labels[key] }}" title="{{ labels[key] }}">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{{ icons[key]|safe }}</svg>
+    </a>
+    {% endif %}
+  {% endfor %}
+  <a href="https://wa.me/221772063600" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{{ icons["whatsapp"]|safe }}</svg>
+  </a>
+  <a href="mailto:contact@viyabo.me" aria-label="Email" title="contact@viyabo.me">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">{{ icons["email"]|safe }}</svg>
+  </a>
+</div>
