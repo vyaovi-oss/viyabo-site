@@ -60,72 +60,108 @@ def upload_image(file_storage, folder):
 
 # ------------------------------------------------------------ Base de données
 def get_db():
+    """Ouvre une nouvelle connexion (utilisée au démarrage et pour les écritures groupées)."""
     if IS_POSTGRES:
         import psycopg2
-        import psycopg2.extras
-        conn = psycopg2.connect(DATABASE_URL, sslmode="require")
-        return conn
+        return psycopg2.connect(DATABASE_URL, sslmode="require", connect_timeout=10,
+                                keepalives=1, keepalives_idle=30)
     conn = sqlite3.connect(os.path.join(os.path.dirname(__file__), "local.db"))
     conn.row_factory = sqlite3.Row
     return conn
 
 
+_shared = {"conn": None}
+
+
+def _shared_conn():
+    """Une seule connexion réutilisée tant que le serveur reste allumé :
+    évite de refaire la connexion sécurisée à chaque requête (beaucoup plus rapide)."""
+    conn = _shared["conn"]
+    if conn is None or (IS_POSTGRES and conn.closed):
+        conn = get_db()
+        if IS_POSTGRES:
+            conn.autocommit = True
+        _shared["conn"] = conn
+    return conn
+
+
+def _drop_shared():
+    try:
+        if _shared["conn"] is not None:
+            _shared["conn"].close()
+    except Exception:
+        pass
+    _shared["conn"] = None
+
+
 def query(sql, params=(), one=False, commit=False):
     """Exécute une requête. Écrire les paramètres avec ? (converti pour Postgres)."""
     if IS_POSTGRES:
+        import psycopg2
+        import psycopg2.extras
         sql = sql.replace("?", "%s")
-    conn = get_db()
-    try:
-        if IS_POSTGRES:
-            import psycopg2.extras
-            cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-        else:
+        for attempt in (1, 2):  # si la connexion a été coupée, on reconnecte une fois
+            try:
+                conn = _shared_conn()
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute(sql, params)
+                    rows = None if commit else [dict(r) for r in cur.fetchall()]
+                break
+            except (psycopg2.OperationalError, psycopg2.InterfaceError):
+                _drop_shared()
+                if attempt == 2:
+                    raise
+    else:
+        conn = get_db()
+        try:
             cur = conn.cursor()
-        cur.execute(sql, params)
-        rows = None
-        if not commit:
-            rows = cur.fetchall()
-            rows = [dict(r) for r in rows]
-        conn.commit()
-        if one:
-            return rows[0] if rows else None
-        return rows
-    finally:
-        conn.close()
+            cur.execute(sql, params)
+            rows = None if commit else [dict(r) for r in cur.fetchall()]
+            conn.commit()
+        finally:
+            conn.close()
+    if one:
+        return rows[0] if rows else None
+    return rows
 
 
 def init_db():
+    """Crée les tables et le contenu de départ, en une seule connexion."""
     pk = "SERIAL PRIMARY KEY" if IS_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
-    query(f"""CREATE TABLE IF NOT EXISTS projects (
-        id {pk}, name TEXT NOT NULL, kind TEXT, via TEXT, description TEXT,
-        logo_url TEXT, position INTEGER DEFAULT 0)""", commit=True)
-    query(f"""CREATE TABLE IF NOT EXISTS clients (
-        id {pk}, name TEXT NOT NULL, logo_url TEXT, position INTEGER DEFAULT 0)""",
-          commit=True)
-    query(f"""CREATE TABLE IF NOT EXISTS gallery (
-        id {pk}, kind TEXT NOT NULL, url TEXT NOT NULL, caption TEXT,
-        position INTEGER DEFAULT 0)""", commit=True)
-    query(f"""CREATE TABLE IF NOT EXISTS posts (
-        id {pk}, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
-        description TEXT, cover_url TEXT, content TEXT,
-        published INTEGER DEFAULT 1, created_at TEXT)""", commit=True)
-    # Colonnes ajoutées pour la version anglaise
-    add_column("projects", "kind_en", "TEXT")
-    add_column("projects", "description_en", "TEXT")
-    add_column("posts", "lang", "TEXT DEFAULT 'fr'")
-    add_column("posts", "translation_slug", "TEXT")
-
-    seed_and_dedupe()
-
-
-def add_column(table, column, definition):
-    if IS_POSTGRES:
-        query(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {definition}", commit=True)
-    else:
-        try:
-            query(f"ALTER TABLE {table} ADD COLUMN {column} {definition}", commit=True)
-        except sqlite3.OperationalError:
-            pass  # la colonne existe déjà
+    statements = [
+        f"""CREATE TABLE IF NOT EXISTS projects (
+            id {pk}, name TEXT NOT NULL, kind TEXT, via TEXT, description TEXT,
+            logo_url TEXT, position INTEGER DEFAULT 0)""",
+        f"""CREATE TABLE IF NOT EXISTS clients (
+            id {pk}, name TEXT NOT NULL, logo_url TEXT, position INTEGER DEFAULT 0)""",
+        f"""CREATE TABLE IF NOT EXISTS gallery (
+            id {pk}, kind TEXT NOT NULL, url TEXT NOT NULL, caption TEXT,
+            position INTEGER DEFAULT 0)""",
+        f"""CREATE TABLE IF NOT EXISTS posts (
+            id {pk}, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
+            description TEXT, cover_url TEXT, content TEXT,
+            published INTEGER DEFAULT 1, created_at TEXT)""",
+        "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)",
+    ]
+    new_columns = [("projects", "kind_en", "TEXT"), ("projects", "description_en", "TEXT"),
+                   ("posts", "lang", "TEXT DEFAULT 'fr'"), ("posts", "translation_slug", "TEXT")]
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        for s in statements:
+            cur.execute(s)
+        for table, column, definition in new_columns:
+            if IS_POSTGRES:
+                cur.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {definition}")
+            else:
+                try:
+                    cur.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+                except sqlite3.OperationalError:
+                    pass  # la colonne existe déjà
+        conn.commit()
+        seed_and_dedupe(conn)
+    finally:
+        conn.close()
 
 
 SEED_PROJECTS = [
@@ -152,10 +188,12 @@ SEED_CLIENTS = ["Moneco", "Sanekh", "Aziz Niane", "Coris Bank",
                 "Serigne Dame International"]
 
 
-def seed_and_dedupe():
+def seed_and_dedupe(conn=None):
     """Ajoute le contenu de départ une seule fois, même si plusieurs copies
     du site démarrent en même temps, et retire les doublons de départ."""
-    conn = get_db()
+    own = conn is None
+    if own:
+        conn = get_db()
     try:
         cur = conn.cursor()
         ph = "%s" if IS_POSTGRES else "?"
@@ -194,7 +232,8 @@ def seed_and_dedupe():
                         (kind_en, desc_en, name))
         conn.commit()
     finally:
-        conn.close()
+        if own:
+            conn.close()
 
 
 # ---------------------------------------------------------------- Blog
@@ -280,13 +319,22 @@ app.jinja_env.globals["date_fr"] = date_fr
 
 # ---------------------------------------------------------------- Vidéos
 def video_embed(url):
-    """Transforme un lien YouTube ou TikTok en lien intégrable."""
+    """Transforme un lien YouTube, TikTok, Instagram ou Facebook en lien intégrable."""
+    url = (url or "").strip()
     m = re.search(r"(?:youtu\.be/|v=|shorts/|embed/)([\w-]{11})", url)
     if m:
         return f"https://www.youtube.com/embed/{m.group(1)}"
     m = re.search(r"tiktok\.com/.*/video/(\d+)", url)
     if m:
         return f"https://www.tiktok.com/embed/v2/{m.group(1)}"
+    m = re.search(r"instagram\.com/(?:[\w.]+/)?(p|reel|reels|tv)/([\w-]+)", url)
+    if m:
+        kind = "reel" if m.group(1) in ("reel", "reels") else m.group(1)
+        return f"https://www.instagram.com/{kind}/{m.group(2)}/embed"
+    if re.search(r"(facebook\.com|fb\.watch)/", url):
+        from urllib.parse import quote
+        return ("https://www.facebook.com/plugins/video.php?show_text=false&href="
+                + quote(url, safe=""))
     return None
 
 
@@ -339,10 +387,11 @@ def admin_logout():
 def admin_home():
     return render_template(
         "admin/dashboard.html",
-        projects=query("SELECT * FROM projects ORDER BY position, id"),
-        clients=query("SELECT * FROM clients ORDER BY position, id"),
-        gallery=query("SELECT * FROM gallery ORDER BY position, id"),
+        projects=query(f"SELECT * FROM projects ORDER BY {ORDERS['projects']}"),
+        clients=query(f"SELECT * FROM clients ORDER BY {ORDERS['clients']}"),
+        gallery=query(f"SELECT * FROM gallery ORDER BY {ORDERS['gallery']}"),
         posts=query("SELECT * FROM posts ORDER BY created_at DESC, id DESC"),
+        settings=get_settings(), companies=COMPANIES,
         cloudinary_ready=CLOUDINARY_READY,
     )
 
@@ -406,6 +455,39 @@ def client_logo(cid):
     return redirect(url_for("admin_home") + "#clients")
 
 
+COMPANIES = {"viyabo": "Viyabo Média", "influence228": "Influence228"}
+
+
+def get_settings():
+    return {r["key"]: r["value"] for r in query("SELECT key, value FROM settings")}
+
+
+def set_setting(key, value):
+    query("INSERT INTO settings (key, value) VALUES (?, ?) "
+          "ON CONFLICT (key) DO UPDATE SET value = excluded.value", (key, value), commit=True)
+
+
+@app.route("/admin/company/<company>/logo", methods=["POST"])
+@admin_required
+def company_logo(company):
+    if company not in COMPANIES:
+        abort(404)
+    if request.form.get("remove"):
+        query("DELETE FROM settings WHERE key=?", (f"logo_{company}",), commit=True)
+        flash(f"Logo {COMPANIES[company]} retiré.")
+    else:
+        logo = safe_upload("logo", "entreprises")
+        if logo:
+            set_setting(f"logo_{company}", logo)
+            flash(f"Logo {COMPANIES[company]} mis à jour.")
+    return redirect(url_for("admin_home") + "#entreprises")
+
+
+def next_position(table):
+    row = query(f"SELECT MAX(position) AS m FROM {table}", one=True)
+    return (row["m"] if row and row["m"] is not None else -1) + 1
+
+
 @app.route("/admin/gallery/add", methods=["POST"])
 @admin_required
 def add_gallery():
@@ -414,16 +496,16 @@ def add_gallery():
     if f.get("kind") == "video":
         url = f.get("video_url", "").strip()
         if not video_embed(url):
-            flash("Lien vidéo non reconnu : colle un lien YouTube ou TikTok.")
+            flash("Lien vidéo non reconnu : colle un lien YouTube, TikTok, Instagram ou Facebook.")
             return redirect(url_for("admin_home") + "#galerie")
-        query("INSERT INTO gallery (kind, url, caption) VALUES ('video', ?, ?)",
-              (url, caption), commit=True)
+        query("INSERT INTO gallery (kind, url, caption, position) VALUES ('video', ?, ?, ?)",
+              (url, caption, next_position("gallery")), commit=True)
     else:
         url = safe_upload("photo", "galerie")
         if not url:
             return redirect(url_for("admin_home") + "#galerie")
-        query("INSERT INTO gallery (kind, url, caption) VALUES ('photo', ?, ?)",
-              (url, caption), commit=True)
+        query("INSERT INTO gallery (kind, url, caption, position) VALUES ('photo', ?, ?, ?)",
+              (url, caption, next_position("gallery")), commit=True)
     flash("Ajouté à la galerie.")
     return redirect(url_for("admin_home") + "#galerie")
 
@@ -483,6 +565,36 @@ def edit_post(pid):
     link_translation(slug, f.get("translation_slug"))
     flash("Article modifié.")
     return redirect(url_for("admin_home") + "#blog")
+
+
+ORDERS = {"projects": "position, id", "clients": "position, id",
+          "gallery": "position, id DESC"}
+ANCHORS = {"projects": "#projets", "clients": "#clients", "gallery": "#galerie",
+           "posts": "#blog"}
+
+
+@app.route("/admin/<table>/<int:item_id>/move/<direction>", methods=["POST"])
+@admin_required
+def move_item(table, item_id, direction):
+    """Monte (up) ou descend (down) un élément d'une place."""
+    if table not in ORDERS or direction not in ("up", "down"):
+        abort(404)
+    ids = [r["id"] for r in query(f"SELECT id FROM {table} ORDER BY {ORDERS[table]}")]
+    if item_id in ids:
+        i = ids.index(item_id)
+        j = i - 1 if direction == "up" else i + 1
+        if 0 <= j < len(ids):
+            ids[i], ids[j] = ids[j], ids[i]
+            conn = get_db()
+            try:
+                cur = conn.cursor()
+                ph = "%s" if IS_POSTGRES else "?"
+                for pos, rid in enumerate(ids):
+                    cur.execute(f"UPDATE {table} SET position={ph} WHERE id={ph}", (pos, rid))
+                conn.commit()
+            finally:
+                conn.close()
+    return redirect(url_for("admin_home") + ANCHORS[table])
 
 
 @app.route("/admin/<table>/<int:item_id>/delete", methods=["POST"])
@@ -567,8 +679,9 @@ def register(name, view, extra=""):
 # ---------------------------------------------------------------- Pages
 def home():
     page_alt("home")
-    clients = query("SELECT * FROM clients ORDER BY position, id")
-    return render_template("index.html", clients=clients, page="accueil")
+    clients = query(f"SELECT * FROM clients ORDER BY {ORDERS['clients']}")
+    return render_template("index.html", clients=clients, page="accueil",
+                           settings=get_settings())
 
 
 def about():
@@ -580,8 +693,8 @@ def work():
     page_alt("work")
     return render_template(
         "realisations.html", page="realisations",
-        projects=query("SELECT * FROM projects ORDER BY position, id"),
-        gallery=query("SELECT * FROM gallery ORDER BY position, id DESC"))
+        projects=query(f"SELECT * FROM projects ORDER BY {ORDERS['projects']}"),
+        gallery=query(f"SELECT * FROM gallery ORDER BY {ORDERS['gallery']}"))
 
 
 def contact():

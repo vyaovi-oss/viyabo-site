@@ -19,13 +19,17 @@
   <h2 class="h2">{{ _('companies') }}</h2>
   <div class="grid">
     <div class="card">
-      <p class="kicker">{{ _('vm_kicker') }}</p>
-      <h3>Viyabo Média</h3>
+      <div class="company-head">
+        {% if settings.get('logo_viyabo') %}<div class="company-logo"><img src="{{ settings['logo_viyabo'] }}" alt="Logo Viyabo Média"></div>{% endif %}
+        <div><p class="kicker">{{ _('vm_kicker') }}</p><h3>Viyabo Média</h3></div>
+      </div>
       <p>{{ _('vm_text') }}</p>
     </div>
     <div class="card">
-      <p class="kicker">{{ _('i228_kicker') }}</p>
-      <h3>Influence228</h3>
+      <div class="company-head">
+        {% if settings.get('logo_influence228') %}<div class="company-logo"><img src="{{ settings['logo_influence228'] }}" alt="Logo Influence228"></div>{% endif %}
+        <div><p class="kicker">{{ _('i228_kicker') }}</p><h3>Influence228</h3></div>
+      </div>
       <p>{{ _('i228_text') }}</p>
       <a href="https://influence228.com" style="font-weight: 600; text-decoration: none">influence228.com →</a>
     </div>
