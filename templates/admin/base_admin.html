@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin – VIYABO</title>
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Michroma&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.admin { max-width: 1100px; margin: 0 auto; padding: 24px 24px 80px; display: flex; flex-direction: column; gap: 40px; }
+.admin-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.admin h2 { font-size: 28px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+input, select, textarea { font: inherit; color: var(--text); background: #0E0E10; border: 1px solid var(--line2); border-radius: 10px; padding: 11px 12px; }
+input[type=file] { padding: 8px; }
+textarea { min-height: 70px; }
+button { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px; padding: 12px 22px; background: var(--gold); color: #0E0E10; }
+button.danger { background: transparent; border: 1px solid #7A2E2E; color: #FF8A8A; padding: 8px 14px; font-size: 14px; }
+button.small { padding: 8px 14px; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.thumb { width: 56px; height: 56px; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #0E0E10; font-weight: 700; flex-shrink: 0; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.flash { background: #2A2416; border: 1px solid var(--gold); border-radius: 12px; padding: 12px 16px; }
+.warn { background: #2A1616; border: 1px solid #7A2E2E; border-radius: 12px; padding: 12px 16px; }
+details summary { cursor: pointer; color: var(--gold); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="admin">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+    <a class="logo" href="{{ url_for('home') }}">{% include "_logo_icon.html" %}<span class="logo-text"><span class="gold-text">VIYABO</span><span class="gold-bar"></span></span></a>
+    {% if session.admin %}<div class="btn-row"><a class="btn btn-ghost" style="padding: 10px 18px" href="{{ url_for('home') }}" target="_blank">Voir le site</a><a class="btn btn-ghost" style="padding: 10px 18px" href="{{ url_for('admin_logout') }}">Déconnexion</a></div>{% endif %}
+  </div>
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

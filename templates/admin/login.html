@@ -1,0 +1,10 @@
+{% extends "admin/base_admin.html" %}
+{% block content %}
+<form method="post" class="admin-box" style="max-width: 420px; margin: 60px auto 0; width: 100%">
+  <h2>Panel admin</h2>
+  <label>Mot de passe
+    <input type="password" name="password" required autofocus>
+  </label>
+  <button type="submit">Se connecter</button>
+</form>
+{% endblock %}

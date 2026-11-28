@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Victor Yaovi – VIYABO, Web Entrepreneur{% endblock %}</title>
+<meta name="description" content="{% block description %}Victor Yaovi Boimah (VIYABO), fondateur de Viyabo Média et Influence228. Marketing digital et marketing d'influence en Afrique de l'Ouest.{% endblock %}">
+<meta property="og:title" content="Victor Yaovi – VIYABO">
+<meta property="og:description" content="J'aide les marques à se faire connaître en Afrique de l'Ouest grâce au marketing digital et à l'influence.">
+<meta property="og:image" content="{{ url_for('static', filename='img/victor.jpg', _external=True) }}">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;600;700&family=Michroma&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="wrap header">
+  <a class="logo" href="{{ url_for('home') }}" aria-label="VIYABO, accueil">
+    {% include "_logo_icon.html" %}
+    <span class="logo-text"><span class="gold-text">VIYABO</span><span class="gold-bar"></span></span>
+  </a>
+  <nav class="nav">
+    <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'accueil' }}">Accueil</a>
+    <a href="{{ url_for('about') }}" class="{{ 'active' if page == 'apropos' }}">À propos</a>
+    <a href="{{ url_for('work') }}" class="{{ 'active' if page == 'realisations' }}">Réalisations</a>
+    <a href="{{ url_for('contact') }}" class="{{ 'active' if page == 'contact' }}">Contact</a>
+    <a class="btn btn-gold" href="https://wa.me/221772063600">WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">© 2026 Victor Yaovi Boimah – VIYABO · viyabo.me</footer>
+</body>
+</html>

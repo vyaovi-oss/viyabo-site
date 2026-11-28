@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="eyebrow">Web Entrepreneur · Dakar – Lomé</p>
+    <h1>Victor Yaovi Boimah<br><span>alias VIYABO</span></h1>
+    <p class="lead">J'aide les marques à se faire connaître en Afrique de l'Ouest grâce au marketing digital et à l'influence.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://wa.me/221772063600">Discutons sur WhatsApp</a>
+      <a class="btn btn-ghost" href="{{ url_for('work') }}">Voir mes projets</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="{{ url_for('static', filename='img/victor.jpg') }}" alt="Victor Yaovi Boimah, alias VIYABO" width="340" height="420">
+  </div>
+</section>
+
+<section class="wrap section stack" style="padding-top: 0">
+  <h2 class="h2">Mes entreprises</h2>
+  <div class="grid">
+    <div class="card">
+      <p class="kicker">Fondateur &amp; CEO · Dakar · depuis 2023</p>
+      <h3>Viyabo Média</h3>
+      <p>Agence de marketing digital basée à Dakar : publicité digitale (Meta, Google, TikTok), création de contenu, création de sites et stratégie digitale pour les entreprises.</p>
+    </div>
+    <div class="card">
+      <p class="kicker">Fondateur &amp; CEO · Lomé · depuis 2026</p>
+      <h3>Influence228</h3>
+      <p>Agence de marketing d'influence qui connecte les marques, entreprises et institutions avec des créateurs qualifiés : sélection, gestion de campagnes, contenu et reporting. Marques signées : Moneco, Kaera Cosmétique.</p>
+      <a href="https://influence228.com" style="font-weight: 600; text-decoration: none">influence228.com →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap stack" style="gap: 28px">
+    <h2 class="h2" style="font-size: 32px">Ils m'ont fait confiance</h2>
+    <div class="clients">
+      {% for c in clients %}
+      <div class="client">
+        <div class="client-logo">
+          {% if c.logo_url %}<img src="{{ c.logo_url }}" alt="Logo {{ c.name }}" loading="lazy">
+          {% else %}<span class="initials">{{ c.name[:2]|upper }}</span>{% endif %}
+        </div>
+        <span>{{ c.name }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "_cta.html" %}
+{% endblock %}

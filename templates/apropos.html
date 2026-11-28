@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}À propos – Victor Yaovi, VIYABO{% endblock %}
+{% block content %}
+<section class="section section-alt">
+  <div class="wrap about">
+    <h1>À propos</h1>
+    <div class="about-text">
+      <p>Depuis Dakar, je bâtis des ponts entre les marques et leur public.</p>
+      <p>Avec <strong>Viyabo Média</strong>, j'aide les entreprises à grandir en ligne : publicité, contenus, sites web et formations à l'IA. Avec <strong>Influence228</strong>, je connecte les marques aux bons créateurs au Togo et en Afrique de l'Ouest.</p>
+      <p>Agent de <strong>Sanekh</strong> et d'<strong>Aziz Niane</strong>, légendes de la comédie sénégalaise, je connais aussi le monde des talents de l'intérieur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section stack" style="gap: 32px">
+  <h2 class="h2">Parcours</h2>
+  <div>
+    <div class="timeline-item"><p class="timeline-date">Juil. 2026 – aujourd'hui</p><div class="timeline-body"><h3>Fondateur &amp; CEO · Influence228</h3><p class="timeline-meta">Lomé, Togo · Sur site</p><p>Agence de marketing d'influence basée à Lomé. Nous connectons les marques, entreprises et institutions avec des créateurs qualifiés : sélection des créateurs, gestion de campagnes, création de contenu, reporting.</p></div></div>
+    <div class="timeline-item"><p class="timeline-date">Sept. 2025 – aujourd'hui</p><div class="timeline-body"><h3>Agent artistique · Sanekh &amp; Aziz Niane</h3><p class="timeline-meta">Dakar</p><p>Agent de deux légendes de la comédie sénégalaise : partenariats avec les marques et gestion de leurs collaborations.</p></div></div>
+    <div class="timeline-item"><p class="timeline-date">Sept. 2023 – aujourd'hui</p><div class="timeline-body"><h3>Responsable du développement · SENINFLUENCEURS</h3><p class="timeline-meta">Temps plein · Dakar, à distance</p><p>Community management, publicité sur les réseaux sociaux, contenus et rapports de campagne pour des marques comme Orange Sénégal et Canal+.</p></div></div>
+    <div class="timeline-item"><p class="timeline-date">Juil. 2023 – aujourd'hui</p><div class="timeline-body"><h3>Fondateur &amp; CEO · Viyabo Média</h3><p class="timeline-meta">Dakar, Sénégal · Sur site</p><p>Agence de marketing digital basée à Dakar : publicité digitale (Meta, Google, TikTok), création de contenu et stratégie digitale pour les entreprises.</p></div></div>
+    <div class="timeline-item"><p class="timeline-date">Oct. 2024 – oct. 2025</p><div class="timeline-body"><h3>Responsable communication marketing · Boutik Proximité</h3><p class="timeline-meta">Freelance · Dakar, à distance</p><p>Chargé de la communication digitale : gestion du marketing et publicité en ligne.</p></div></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap stack">
+    <h2 class="h2">Ce que je fais</h2>
+    <div class="grid-sm">
+      <div class="card-soft"><h3>Sites web &amp; SEO</h3><p>Sites vitrines, pages « lien en bio », blogs optimisés pour Google.</p></div>
+      <div class="card-soft"><h3>Motion design</h3><p>Vidéos pub et contenus animés pour les réseaux sociaux.</p></div>
+      <div class="card-soft"><h3>Marketing d'influence</h3><p>Campagnes avec des créateurs, suivi et rapports de résultats.</p></div>
+      <div class="card-soft"><h3>Publicité en ligne</h3><p>Campagnes Facebook, Instagram et TikTok.</p></div>
+      <div class="card-soft"><h3>Formations IA</h3><p>Formations pour équipes : IA et création de vidéos.</p></div>
+      <div class="card-soft"><h3>Identité visuelle</h3><p>Logos et visuels de marque.</p></div>
+      <div class="card-soft"><h3>Stratégie &amp; conseil marketing</h3><p>Stratégie de contenu, marketing digital et conseil pour faire grandir les marques.</p></div>
+      <div class="card-soft"><h3>Rédaction publicitaire &amp; blog</h3><p>Textes publicitaires, articles de blog et marketing de contenu.</p></div>
+    </div>
+    <div class="stack" style="gap: 14px">
+      <p class="kicker">Mes services</p>
+      <div class="chips">
+        {% for t in ["Blog", "Rédaction publicitaire", "Stratégie de contenu", "Conseil marketing", "Marketing de contenu", "Marketing digital", "Publicité"] %}
+        <span class="chip">{{ t }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "_cta.html" %}
+{% endblock %}

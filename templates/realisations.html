@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Réalisations – Victor Yaovi, VIYABO{% endblock %}
+{% block content %}
+<section class="wrap section stack" style="padding-top: 72px">
+  <h1 style="font-size: clamp(40px, 5vw, 64px)">Mes réalisations</h1>
+  <h2 class="h2" style="font-size: 32px">Projets récents</h2>
+  <div class="grid">
+    {% for p in projects %}
+    <article class="project">
+      <div class="project-top">
+        <div class="project-logo">
+          {% if p.logo_url %}<img src="{{ p.logo_url }}" alt="Logo {{ p.name }}" loading="lazy">
+          {% else %}<span class="initials">{{ p.name[:2]|upper }}</span>{% endif %}
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+          <h3>{{ p.name }}</h3>
+          {% if p.kind %}<p class="kicker">{{ p.kind }}</p>{% endif %}
+        </div>
+      </div>
+      {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+      {% if p.via %}<span class="via">Via <strong>{{ p.via }}</strong></span>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap stack" style="gap: 32px; padding-bottom: 96px">
+  <div class="stack" style="gap: 10px">
+    <h2 class="h2">Galerie</h2>
+    <p class="lead">Photos et vidéos de mes projets, tournages et événements.</p>
+  </div>
+  {% if gallery %}
+  <div class="gallery">
+    {% for g in gallery %}
+    <figure class="gallery-item" style="margin: 0">
+      {% if g.kind == 'video' %}
+        <iframe src="{{ video_embed(g.url) }}" title="{{ g.caption or 'Vidéo' }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <span class="tag">Vidéo</span>
+      {% else %}
+        <img src="{{ g.url }}" alt="{{ g.caption or 'Photo' }}" loading="lazy">
+        <span class="tag">Photo</span>
+        {% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+      {% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Les photos et vidéos arrivent bientôt.</p>
+  {% endif %}
+</section>
+{% endblock %}
