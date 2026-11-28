@@ -98,37 +98,59 @@ def init_db():
         id {pk}, kind TEXT NOT NULL, url TEXT NOT NULL, caption TEXT,
         position INTEGER DEFAULT 0)""", commit=True)
 
-    # Contenu de départ (une seule fois, si les tables sont vides)
-    if not query("SELECT id FROM projects LIMIT 1"):
-        projects = [
-            ("Coris Bank", "Formation IA", "Viyabo Média",
-             "Formation de 3 jours de l'équipe communication : IA et vidéos motion design."),
-            ("Moneco", "Influence", "Influence228",
-             "Marque signée avec Influence228 pour ses campagnes avec des créateurs."),
-            ("Kaera Cosmétique", "Influence", "Influence228",
-             "Campagne de marketing d'influence avec notre réseau de créateurs."),
-            ("Orange Sénégal & Canal+", "Influence", "SENINFLUENCEURS",
-             "Contenus et rapports de campagne d'influence."),
-            ("Déclic Travel Sénégal", "Motion design", "Viyabo Média",
-             "Vidéos motion design et visuels pour les réseaux sociaux."),
-            ("Town Shop", "Motion design", "Viyabo Média",
-             "Vidéos produits en motion design (téléphones, électroménager)."),
-            ("CADIOR TRANSIT", "Site web", "Viyabo Média",
-             "Site vitrine pour une entreprise de transit et logistique."),
-            ("RH PORTAGE", "Logo", "Viyabo Média",
-             "Création de l'identité visuelle et du logo."),
-        ]
-        for i, (n, k, v, d) in enumerate(projects):
-            query("INSERT INTO projects (name, kind, via, description, position) "
-                  "VALUES (?, ?, ?, ?, ?)", (n, k, v, d, i), commit=True)
-    if not query("SELECT id FROM clients LIMIT 1"):
-        clients = ["Moneco", "Sanekh", "Aziz Niane", "Coris Bank",
-                   "Déclic Travel Sénégal", "Town Shop", "Kaera Cosmétique",
-                   "CADIOR TRANSIT", "RH PORTAGE", "SENINFLUENCEURS",
-                   "Serigne Dame International"]
-        for i, n in enumerate(clients):
-            query("INSERT INTO clients (name, position) VALUES (?, ?)", (n, i),
-                  commit=True)
+    seed_and_dedupe()
+
+
+SEED_PROJECTS = [
+    ("Coris Bank", "Formation IA", "Viyabo Média",
+     "Formation de 3 jours de l'équipe communication : IA et vidéos motion design."),
+    ("Moneco", "Influence", "Influence228",
+     "Marque signée avec Influence228 pour ses campagnes avec des créateurs."),
+    ("Kaera Cosmétique", "Influence", "Influence228",
+     "Campagne de marketing d'influence avec notre réseau de créateurs."),
+    ("Orange Sénégal & Canal+", "Influence", "SENINFLUENCEURS",
+     "Contenus et rapports de campagne d'influence."),
+    ("Déclic Travel Sénégal", "Motion design", "Viyabo Média",
+     "Vidéos motion design et visuels pour les réseaux sociaux."),
+    ("Town Shop", "Motion design", "Viyabo Média",
+     "Vidéos produits en motion design (téléphones, électroménager)."),
+    ("CADIOR TRANSIT", "Site web", "Viyabo Média",
+     "Site vitrine pour une entreprise de transit et logistique."),
+    ("RH PORTAGE", "Logo", "Viyabo Média",
+     "Création de l'identité visuelle et du logo."),
+]
+SEED_CLIENTS = ["Moneco", "Sanekh", "Aziz Niane", "Coris Bank",
+                "Déclic Travel Sénégal", "Town Shop", "Kaera Cosmétique",
+                "CADIOR TRANSIT", "RH PORTAGE", "SENINFLUENCEURS",
+                "Serigne Dame International"]
+
+
+def seed_and_dedupe():
+    """Ajoute le contenu de départ une seule fois, même si plusieurs copies
+    du site démarrent en même temps, et retire les doublons de départ."""
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        ph = "%s" if IS_POSTGRES else "?"
+        if IS_POSTGRES:
+            cur.execute("SELECT pg_advisory_xact_lock(228228)")  # verrou
+        cur.execute("SELECT COUNT(*) FROM projects")
+        if cur.fetchone()[0] == 0:
+            for i, (n, k, v, d) in enumerate(SEED_PROJECTS):
+                cur.execute("INSERT INTO projects (name, kind, via, description, position) "
+                            f"VALUES ({ph}, {ph}, {ph}, {ph}, {ph})", (n, k, v, d, i))
+        cur.execute("SELECT COUNT(*) FROM clients")
+        if cur.fetchone()[0] == 0:
+            for i, n in enumerate(SEED_CLIENTS):
+                cur.execute(f"INSERT INTO clients (name, position) VALUES ({ph}, {ph})", (n, i))
+        # Doublons créés au tout premier démarrage : on garde le premier
+        cur.execute("""DELETE FROM projects WHERE logo_url IS NULL AND id NOT IN (
+            SELECT MIN(id) FROM projects GROUP BY name, kind, via, description)""")
+        cur.execute("""DELETE FROM clients WHERE logo_url IS NULL AND id NOT IN (
+            SELECT MIN(id) FROM clients GROUP BY name)""")
+        conn.commit()
+    finally:
+        conn.close()
 
 
 # ---------------------------------------------------------------- Vidéos
