@@ -280,13 +280,22 @@ app.jinja_env.globals["date_fr"] = date_fr
 
 # ---------------------------------------------------------------- Vidéos
 def video_embed(url):
-    """Transforme un lien YouTube ou TikTok en lien intégrable."""
+    """Transforme un lien YouTube, TikTok, Instagram ou Facebook en lien intégrable."""
+    url = (url or "").strip()
     m = re.search(r"(?:youtu\.be/|v=|shorts/|embed/)([\w-]{11})", url)
     if m:
         return f"https://www.youtube.com/embed/{m.group(1)}"
     m = re.search(r"tiktok\.com/.*/video/(\d+)", url)
     if m:
         return f"https://www.tiktok.com/embed/v2/{m.group(1)}"
+    m = re.search(r"instagram\.com/(?:[\w.]+/)?(p|reel|reels|tv)/([\w-]+)", url)
+    if m:
+        kind = "reel" if m.group(1) in ("reel", "reels") else m.group(1)
+        return f"https://www.instagram.com/{kind}/{m.group(2)}/embed"
+    if re.search(r"(facebook\.com|fb\.watch)/", url):
+        from urllib.parse import quote
+        return ("https://www.facebook.com/plugins/video.php?show_text=false&href="
+                + quote(url, safe=""))
     return None
 
 
@@ -414,7 +423,7 @@ def add_gallery():
     if f.get("kind") == "video":
         url = f.get("video_url", "").strip()
         if not video_embed(url):
-            flash("Lien vidéo non reconnu : colle un lien YouTube ou TikTok.")
+            flash("Lien vidéo non reconnu : colle un lien YouTube, TikTok, Instagram ou Facebook.")
             return redirect(url_for("admin_home") + "#galerie")
         query("INSERT INTO gallery (kind, url, caption) VALUES ('video', ?, ?)",
               (url, caption), commit=True)
