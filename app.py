@@ -60,72 +60,107 @@ def upload_image(file_storage, folder):
 
 # ------------------------------------------------------------ Base de données
 def get_db():
+    """Ouvre une nouvelle connexion (utilisée au démarrage et pour les écritures groupées)."""
     if IS_POSTGRES:
         import psycopg2
-        import psycopg2.extras
-        conn = psycopg2.connect(DATABASE_URL, sslmode="require")
-        return conn
+        return psycopg2.connect(DATABASE_URL, sslmode="require", connect_timeout=10,
+                                keepalives=1, keepalives_idle=30)
     conn = sqlite3.connect(os.path.join(os.path.dirname(__file__), "local.db"))
     conn.row_factory = sqlite3.Row
     return conn
 
 
+_shared = {"conn": None}
+
+
+def _shared_conn():
+    """Une seule connexion réutilisée tant que le serveur reste allumé :
+    évite de refaire la connexion sécurisée à chaque requête (beaucoup plus rapide)."""
+    conn = _shared["conn"]
+    if conn is None or (IS_POSTGRES and conn.closed):
+        conn = get_db()
+        if IS_POSTGRES:
+            conn.autocommit = True
+        _shared["conn"] = conn
+    return conn
+
+
+def _drop_shared():
+    try:
+        if _shared["conn"] is not None:
+            _shared["conn"].close()
+    except Exception:
+        pass
+    _shared["conn"] = None
+
+
 def query(sql, params=(), one=False, commit=False):
     """Exécute une requête. Écrire les paramètres avec ? (converti pour Postgres)."""
     if IS_POSTGRES:
+        import psycopg2
+        import psycopg2.extras
         sql = sql.replace("?", "%s")
-    conn = get_db()
-    try:
-        if IS_POSTGRES:
-            import psycopg2.extras
-            cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
-        else:
+        for attempt in (1, 2):  # si la connexion a été coupée, on reconnecte une fois
+            try:
+                conn = _shared_conn()
+                with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                    cur.execute(sql, params)
+                    rows = None if commit else [dict(r) for r in cur.fetchall()]
+                break
+            except (psycopg2.OperationalError, psycopg2.InterfaceError):
+                _drop_shared()
+                if attempt == 2:
+                    raise
+    else:
+        conn = get_db()
+        try:
             cur = conn.cursor()
-        cur.execute(sql, params)
-        rows = None
-        if not commit:
-            rows = cur.fetchall()
-            rows = [dict(r) for r in rows]
-        conn.commit()
-        if one:
-            return rows[0] if rows else None
-        return rows
-    finally:
-        conn.close()
+            cur.execute(sql, params)
+            rows = None if commit else [dict(r) for r in cur.fetchall()]
+            conn.commit()
+        finally:
+            conn.close()
+    if one:
+        return rows[0] if rows else None
+    return rows
 
 
 def init_db():
+    """Crée les tables et le contenu de départ, en une seule connexion."""
     pk = "SERIAL PRIMARY KEY" if IS_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
-    query(f"""CREATE TABLE IF NOT EXISTS projects (
-        id {pk}, name TEXT NOT NULL, kind TEXT, via TEXT, description TEXT,
-        logo_url TEXT, position INTEGER DEFAULT 0)""", commit=True)
-    query(f"""CREATE TABLE IF NOT EXISTS clients (
-        id {pk}, name TEXT NOT NULL, logo_url TEXT, position INTEGER DEFAULT 0)""",
-          commit=True)
-    query(f"""CREATE TABLE IF NOT EXISTS gallery (
-        id {pk}, kind TEXT NOT NULL, url TEXT NOT NULL, caption TEXT,
-        position INTEGER DEFAULT 0)""", commit=True)
-    query(f"""CREATE TABLE IF NOT EXISTS posts (
-        id {pk}, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
-        description TEXT, cover_url TEXT, content TEXT,
-        published INTEGER DEFAULT 1, created_at TEXT)""", commit=True)
-    # Colonnes ajoutées pour la version anglaise
-    add_column("projects", "kind_en", "TEXT")
-    add_column("projects", "description_en", "TEXT")
-    add_column("posts", "lang", "TEXT DEFAULT 'fr'")
-    add_column("posts", "translation_slug", "TEXT")
-
-    seed_and_dedupe()
-
-
-def add_column(table, column, definition):
-    if IS_POSTGRES:
-        query(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {definition}", commit=True)
-    else:
-        try:
-            query(f"ALTER TABLE {table} ADD COLUMN {column} {definition}", commit=True)
-        except sqlite3.OperationalError:
-            pass  # la colonne existe déjà
+    statements = [
+        f"""CREATE TABLE IF NOT EXISTS projects (
+            id {pk}, name TEXT NOT NULL, kind TEXT, via TEXT, description TEXT,
+            logo_url TEXT, position INTEGER DEFAULT 0)""",
+        f"""CREATE TABLE IF NOT EXISTS clients (
+            id {pk}, name TEXT NOT NULL, logo_url TEXT, position INTEGER DEFAULT 0)""",
+        f"""CREATE TABLE IF NOT EXISTS gallery (
+            id {pk}, kind TEXT NOT NULL, url TEXT NOT NULL, caption TEXT,
+            position INTEGER DEFAULT 0)""",
+        f"""CREATE TABLE IF NOT EXISTS posts (
+            id {pk}, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
+            description TEXT, cover_url TEXT, content TEXT,
+            published INTEGER DEFAULT 1, created_at TEXT)""",
+    ]
+    new_columns = [("projects", "kind_en", "TEXT"), ("projects", "description_en", "TEXT"),
+                   ("posts", "lang", "TEXT DEFAULT 'fr'"), ("posts", "translation_slug", "TEXT")]
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        for s in statements:
+            cur.execute(s)
+        for table, column, definition in new_columns:
+            if IS_POSTGRES:
+                cur.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {definition}")
+            else:
+                try:
+                    cur.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+                except sqlite3.OperationalError:
+                    pass  # la colonne existe déjà
+        conn.commit()
+        seed_and_dedupe(conn)
+    finally:
+        conn.close()
 
 
 SEED_PROJECTS = [
@@ -152,10 +187,12 @@ SEED_CLIENTS = ["Moneco", "Sanekh", "Aziz Niane", "Coris Bank",
                 "Serigne Dame International"]
 
 
-def seed_and_dedupe():
+def seed_and_dedupe(conn=None):
     """Ajoute le contenu de départ une seule fois, même si plusieurs copies
     du site démarrent en même temps, et retire les doublons de départ."""
-    conn = get_db()
+    own = conn is None
+    if own:
+        conn = get_db()
     try:
         cur = conn.cursor()
         ph = "%s" if IS_POSTGRES else "?"
@@ -194,7 +231,8 @@ def seed_and_dedupe():
                         (kind_en, desc_en, name))
         conn.commit()
     finally:
-        conn.close()
+        if own:
+            conn.close()
 
 
 # ---------------------------------------------------------------- Blog
