@@ -16,7 +16,7 @@ from flask import (Flask, render_template, request, redirect, url_for,
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-a-changer")
-app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 Mo max par image
+app.config["MAX_CONTENT_LENGTH"] = 4 * 1024 * 1024  # 4 Mo max par image (limite Vercel)
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
@@ -312,6 +312,12 @@ def work():
 @app.route("/contact")
 def contact():
     return render_template("contact.html", page="contact")
+
+
+@app.errorhandler(413)
+def too_large(e):
+    flash("Image trop lourde : 4 Mo maximum. Réduis-la (ex : squoosh.app) puis réessaie.")
+    return redirect(url_for("admin_home"))
 
 
 @app.errorhandler(404)
