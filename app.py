@@ -348,9 +348,9 @@ def admin_logout():
 def admin_home():
     return render_template(
         "admin/dashboard.html",
-        projects=query("SELECT * FROM projects ORDER BY position, id"),
-        clients=query("SELECT * FROM clients ORDER BY position, id"),
-        gallery=query("SELECT * FROM gallery ORDER BY position, id"),
+        projects=query(f"SELECT * FROM projects ORDER BY {ORDERS['projects']}"),
+        clients=query(f"SELECT * FROM clients ORDER BY {ORDERS['clients']}"),
+        gallery=query(f"SELECT * FROM gallery ORDER BY {ORDERS['gallery']}"),
         posts=query("SELECT * FROM posts ORDER BY created_at DESC, id DESC"),
         cloudinary_ready=CLOUDINARY_READY,
     )
@@ -415,6 +415,11 @@ def client_logo(cid):
     return redirect(url_for("admin_home") + "#clients")
 
 
+def next_position(table):
+    row = query(f"SELECT MAX(position) AS m FROM {table}", one=True)
+    return (row["m"] if row and row["m"] is not None else -1) + 1
+
+
 @app.route("/admin/gallery/add", methods=["POST"])
 @admin_required
 def add_gallery():
@@ -425,14 +430,14 @@ def add_gallery():
         if not video_embed(url):
             flash("Lien vidéo non reconnu : colle un lien YouTube, TikTok, Instagram ou Facebook.")
             return redirect(url_for("admin_home") + "#galerie")
-        query("INSERT INTO gallery (kind, url, caption) VALUES ('video', ?, ?)",
-              (url, caption), commit=True)
+        query("INSERT INTO gallery (kind, url, caption, position) VALUES ('video', ?, ?, ?)",
+              (url, caption, next_position("gallery")), commit=True)
     else:
         url = safe_upload("photo", "galerie")
         if not url:
             return redirect(url_for("admin_home") + "#galerie")
-        query("INSERT INTO gallery (kind, url, caption) VALUES ('photo', ?, ?)",
-              (url, caption), commit=True)
+        query("INSERT INTO gallery (kind, url, caption, position) VALUES ('photo', ?, ?, ?)",
+              (url, caption, next_position("gallery")), commit=True)
     flash("Ajouté à la galerie.")
     return redirect(url_for("admin_home") + "#galerie")
 
@@ -492,6 +497,36 @@ def edit_post(pid):
     link_translation(slug, f.get("translation_slug"))
     flash("Article modifié.")
     return redirect(url_for("admin_home") + "#blog")
+
+
+ORDERS = {"projects": "position, id", "clients": "position, id",
+          "gallery": "position, id DESC"}
+ANCHORS = {"projects": "#projets", "clients": "#clients", "gallery": "#galerie",
+           "posts": "#blog"}
+
+
+@app.route("/admin/<table>/<int:item_id>/move/<direction>", methods=["POST"])
+@admin_required
+def move_item(table, item_id, direction):
+    """Monte (up) ou descend (down) un élément d'une place."""
+    if table not in ORDERS or direction not in ("up", "down"):
+        abort(404)
+    ids = [r["id"] for r in query(f"SELECT id FROM {table} ORDER BY {ORDERS[table]}")]
+    if item_id in ids:
+        i = ids.index(item_id)
+        j = i - 1 if direction == "up" else i + 1
+        if 0 <= j < len(ids):
+            ids[i], ids[j] = ids[j], ids[i]
+            conn = get_db()
+            try:
+                cur = conn.cursor()
+                ph = "%s" if IS_POSTGRES else "?"
+                for pos, rid in enumerate(ids):
+                    cur.execute(f"UPDATE {table} SET position={ph} WHERE id={ph}", (pos, rid))
+                conn.commit()
+            finally:
+                conn.close()
+    return redirect(url_for("admin_home") + ANCHORS[table])
 
 
 @app.route("/admin/<table>/<int:item_id>/delete", methods=["POST"])
@@ -576,7 +611,7 @@ def register(name, view, extra=""):
 # ---------------------------------------------------------------- Pages
 def home():
     page_alt("home")
-    clients = query("SELECT * FROM clients ORDER BY position, id")
+    clients = query(f"SELECT * FROM clients ORDER BY {ORDERS['clients']}")
     return render_template("index.html", clients=clients, page="accueil")
 
 
@@ -589,8 +624,8 @@ def work():
     page_alt("work")
     return render_template(
         "realisations.html", page="realisations",
-        projects=query("SELECT * FROM projects ORDER BY position, id"),
-        gallery=query("SELECT * FROM gallery ORDER BY position, id DESC"))
+        projects=query(f"SELECT * FROM projects ORDER BY {ORDERS['projects']}"),
+        gallery=query(f"SELECT * FROM gallery ORDER BY {ORDERS['gallery']}"))
 
 
 def contact():
