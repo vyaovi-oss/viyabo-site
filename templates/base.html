@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;600;700&family=Michroma&display=swap">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block head %}{% endblock %}
 </head>
 <body>
 <header class="wrap header">
@@ -23,6 +24,7 @@
     <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'accueil' }}">Accueil</a>
     <a href="{{ url_for('about') }}" class="{{ 'active' if page == 'apropos' }}">À propos</a>
     <a href="{{ url_for('work') }}" class="{{ 'active' if page == 'realisations' }}">Réalisations</a>
+    <a href="{{ url_for('blog') }}" class="{{ 'active' if page == 'blog' }}">Blog</a>
     <a href="{{ url_for('contact') }}" class="{{ 'active' if page == 'contact' }}">Contact</a>
     <a class="btn btn-gold" href="https://wa.me/221772063600">WhatsApp</a>
   </nav>

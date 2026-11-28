@@ -120,6 +120,32 @@ p { margin: 0; }
 /* Pied de page */
 .footer { border-top: 1px solid #222226; padding: 28px 32px; text-align: center; color: var(--muted2); font-size: 14px; }
 
+
+/* Blog */
+.post-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
+.post-card:hover { border-color: var(--gold); color: var(--text); }
+.post-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.post-card-body { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.post-card h2 { font-size: 24px; line-height: 1.2; }
+.post-card p:not(.kicker) { color: var(--muted); line-height: 1.6; }
+.read-more { color: var(--gold); font-weight: 600; }
+.article { max-width: 760px; padding-top: 48px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 18px; }
+.article > h1 { font-size: clamp(32px, 4.5vw, 52px); line-height: 1.1; }
+.back { text-decoration: none; font-weight: 600; font-size: 15px; }
+.author { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.author img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; }
+.cover { width: 100%; border-radius: 18px; margin-top: 8px; }
+.article-body { font-size: 18px; line-height: 1.75; color: #DADAD5; margin-top: 12px; }
+.article-body h2 { font-size: 30px; margin: 44px 0 14px; color: var(--text); }
+.article-body h3 { font-size: 22px; margin: 30px 0 10px; color: var(--text); }
+.article-body p { margin: 0 0 18px; }
+.article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 24px; }
+.article-body li { margin-bottom: 8px; }
+.article-body strong { color: var(--text); }
+.article-cta { margin-top: 40px; background: var(--card); border: 1px solid var(--gold); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.article-cta h2 { font-size: 28px; }
+.article-cta p { color: var(--muted); }
+
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
@@ -129,6 +155,8 @@ p { margin: 0; }
   .nav .btn { display: none; }
   .hero h1, .hero .eyebrow { text-align: left; }
   .card, .project { padding: 22px; }
+  .article-body { font-size: 17px; }
+  .article-body h2 { font-size: 25px; }
   .h2 { font-size: 34px; }
   .hero { padding-top: 32px; padding-bottom: 72px; }
   .nav { gap: 16px; }

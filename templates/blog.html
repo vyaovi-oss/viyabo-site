@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Blog – Marketing digital et influence en Afrique | VIYABO{% endblock %}
+{% block description %}Conseils de Victor Yaovi (VIYABO) sur le marketing d'influence, la publicité en ligne et le digital au Togo, au Sénégal et en Afrique de l'Ouest.{% endblock %}
+{% block content %}
+<section class="wrap section stack" style="padding-top: 72px">
+  <div class="stack" style="gap: 12px">
+    <h1 style="font-size: clamp(40px, 5vw, 64px)">Le blog</h1>
+    <p class="lead">Marketing d'influence, publicité et digital en Afrique de l'Ouest : mes conseils et retours d'expérience.</p>
+  </div>
+  {% if posts %}
+  <div class="grid">
+    {% for p in posts %}
+    <a class="post-card" href="{{ url_for('post', slug=p.slug) }}">
+      {% if p.cover_url %}<img src="{{ p.cover_url }}" alt="" loading="lazy">{% endif %}
+      <div class="post-card-body">
+        <p class="kicker">{{ date_fr(p.created_at) }} · {{ reading_time(p.content) }} min de lecture</p>
+        <h2>{{ p.title }}</h2>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        <span class="read-more">Lire l'article →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Les premiers articles arrivent bientôt.</p>
+  {% endif %}
+</section>
+{% endblock %}
