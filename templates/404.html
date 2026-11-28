@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Page introuvable – VIYABO{% endblock %}
+{% block title %}{{ _('nf_title') }} {{ _('nf_title2') }} – VIYABO{% endblock %}
 {% block content %}
 <section class="wrap cta">
-  <h2>Page <span>introuvable.</span></h2>
-  <p class="lead">Cette page n'existe pas ou a été déplacée.</p>
-  <a class="btn btn-gold" href="{{ url_for('home') }}">Retour à l'accueil</a>
+  <h2>{{ _('nf_title') }} <span>{{ _('nf_title2') }}</span></h2>
+  <p class="lead">{{ _('nf_lead') }}</p>
+  <a class="btn btn-gold" href="{{ L('home') }}">{{ _('nf_btn') }}</a>
 </section>
 {% endblock %}

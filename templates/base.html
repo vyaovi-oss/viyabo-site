@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Victor Yaovi – VIYABO, Web Entrepreneur{% endblock %}</title>
-<meta name="description" content="{% block description %}Victor Yaovi Boimah (VIYABO), fondateur de Viyabo Média et Influence228. Marketing digital et marketing d'influence en Afrique de l'Ouest.{% endblock %}">
-<meta property="og:title" content="Victor Yaovi – VIYABO">
-<meta property="og:description" content="J'aide les marques à se faire connaître en Afrique de l'Ouest grâce au marketing digital et à l'influence.">
+<title>{% block title %}{{ _('meta_title') }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ _('meta_desc') }}{% endblock %}">
+<meta property="og:title" content="{% block og_title %}Victor Yaovi – VIYABO{% endblock %}">
+<meta property="og:description" content="{{ _('og_desc') }}">
 <meta property="og:image" content="{{ url_for('static', filename='img/victor.jpg', _external=True) }}">
+<meta property="og:locale" content="{{ 'en_US' if lang == 'en' else 'fr_FR' }}">
+{% if alt_fr %}<link rel="alternate" hreflang="fr" href="{{ SITE_URL }}{{ alt_fr }}">{% endif %}
+{% if alt_en %}<link rel="alternate" hreflang="en" href="{{ SITE_URL }}{{ alt_en }}">{% endif %}
+{% if alt_fr %}<link rel="alternate" hreflang="x-default" href="{{ SITE_URL }}{{ alt_fr }}">{% endif %}
+{% set self_url = alt_en if lang == 'en' else alt_fr %}
+{% if self_url %}<link rel="canonical" href="{{ SITE_URL }}{{ self_url }}">{% endif %}
 <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@500;600;700&family=Michroma&display=swap">
@@ -16,16 +22,21 @@
 </head>
 <body>
 <header class="wrap header">
-  <a class="logo" href="{{ url_for('home') }}" aria-label="VIYABO, accueil">
+  <a class="logo" href="{{ L('home') }}" aria-label="VIYABO">
     {% include "_logo_icon.html" %}
     <span class="logo-text"><span class="gold-text">VIYABO</span><span class="gold-bar"></span></span>
   </a>
   <nav class="nav">
-    <a href="{{ url_for('home') }}" class="{{ 'active' if page == 'accueil' }}">Accueil</a>
-    <a href="{{ url_for('about') }}" class="{{ 'active' if page == 'apropos' }}">À propos</a>
-    <a href="{{ url_for('work') }}" class="{{ 'active' if page == 'realisations' }}">Réalisations</a>
-    <a href="{{ url_for('blog') }}" class="{{ 'active' if page == 'blog' }}">Blog</a>
-    <a href="{{ url_for('contact') }}" class="{{ 'active' if page == 'contact' }}">Contact</a>
+    <a href="{{ L('home') }}" class="{{ 'active' if page == 'accueil' }}">{{ _('nav_home') }}</a>
+    <a href="{{ L('about') }}" class="{{ 'active' if page == 'apropos' }}">{{ _('nav_about') }}</a>
+    <a href="{{ L('work') }}" class="{{ 'active' if page == 'realisations' }}">{{ _('nav_work') }}</a>
+    <a href="{{ L('blog') }}" class="{{ 'active' if page == 'blog' }}">{{ _('nav_blog') }}</a>
+    <a href="{{ L('contact') }}" class="{{ 'active' if page == 'contact' }}">{{ _('nav_contact') }}</a>
+    <span class="lang-switch">
+      {% if lang == 'fr' %}<strong aria-current="true">FR</strong>{% else %}<a href="{{ alt_fr or '/' }}" hreflang="fr" lang="fr">FR</a>{% endif %}
+      <span aria-hidden="true">|</span>
+      {% if lang == 'en' %}<strong aria-current="true">EN</strong>{% else %}<a href="{{ alt_en or '/en' }}" hreflang="en" lang="en">EN</a>{% endif %}
+    </span>
     <a class="btn btn-gold" href="https://wa.me/221772063600">WhatsApp</a>
   </nav>
 </header>
@@ -34,6 +45,6 @@
 {% block content %}{% endblock %}
 </main>
 
-<footer class="footer">© 2026 Victor Yaovi Boimah – VIYABO · viyabo.me</footer>
+<footer class="footer">{{ _('footer') }}</footer>
 </body>
 </html>

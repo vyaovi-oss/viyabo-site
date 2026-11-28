@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Réalisations – Victor Yaovi, VIYABO{% endblock %}
+{% block title %}{{ _('work_title') }} – Victor Yaovi, VIYABO{% endblock %}
 {% block content %}
 <section class="wrap section stack" style="padding-top: 72px">
-  <h1 style="font-size: clamp(40px, 5vw, 64px)">Mes réalisations</h1>
-  <h2 class="h2" style="font-size: 32px">Projets récents</h2>
+  <h1 style="font-size: clamp(40px, 5vw, 64px)">{{ _('work_title') }}</h1>
+  <h2 class="h2" style="font-size: 32px">{{ _('recent_projects') }}</h2>
   <div class="grid">
     {% for p in projects %}
     <article class="project">
@@ -14,11 +14,11 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
           <h3>{{ p.name }}</h3>
-          {% if p.kind %}<p class="kicker">{{ p.kind }}</p>{% endif %}
+          {% if pick(p, 'kind') %}<p class="kicker">{{ pick(p, 'kind') }}</p>{% endif %}
         </div>
       </div>
-      {% if p.description %}<p>{{ p.description }}</p>{% endif %}
-      {% if p.via %}<span class="via">Via <strong>{{ p.via }}</strong></span>{% endif %}
+      {% if pick(p, 'description') %}<p>{{ pick(p, 'description') }}</p>{% endif %}
+      {% if p.via %}<span class="via">{{ _('via') }} <strong>{{ p.via }}</strong></span>{% endif %}
     </article>
     {% endfor %}
   </div>
@@ -26,26 +26,26 @@
 
 <section class="wrap stack" style="gap: 32px; padding-bottom: 96px">
   <div class="stack" style="gap: 10px">
-    <h2 class="h2">Galerie</h2>
-    <p class="lead">Photos et vidéos de mes projets, tournages et événements.</p>
+    <h2 class="h2">{{ _('gallery') }}</h2>
+    <p class="lead">{{ _('gallery_lead') }}</p>
   </div>
   {% if gallery %}
   <div class="gallery">
-    {% for g in gallery %}
+    {% for gi in gallery %}
     <figure class="gallery-item" style="margin: 0">
-      {% if g.kind == 'video' %}
-        <iframe src="{{ video_embed(g.url) }}" title="{{ g.caption or 'Vidéo' }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-        <span class="tag">Vidéo</span>
+      {% if gi.kind == 'video' %}
+        <iframe src="{{ video_embed(gi.url) }}" title="{{ gi.caption or _('tag_video') }}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <span class="tag">{{ _('tag_video') }}</span>
       {% else %}
-        <img src="{{ g.url }}" alt="{{ g.caption or 'Photo' }}" loading="lazy">
-        <span class="tag">Photo</span>
-        {% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+        <img src="{{ gi.url }}" alt="{{ gi.caption or _('tag_photo') }}" loading="lazy">
+        <span class="tag">{{ _('tag_photo') }}</span>
+        {% if gi.caption %}<figcaption>{{ gi.caption }}</figcaption>{% endif %}
       {% endif %}
     </figure>
     {% endfor %}
   </div>
   {% else %}
-  <p class="empty">Les photos et vidéos arrivent bientôt.</p>
+  <p class="empty">{{ _('gallery_empty') }}</p>
   {% endif %}
 </section>
 {% endblock %}

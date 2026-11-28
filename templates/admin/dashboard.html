@@ -45,7 +45,9 @@
       <select name="via"><option>Viyabo Média</option><option>Influence228</option><option>SENINFLUENCEURS</option><option value="">(aucun)</option></select>
     </label>
     <label>Logo<input type="file" name="logo" accept="image/*"></label>
-    <label style="grid-column: 1 / -1">Description<textarea name="description"></textarea></label>
+    <label style="grid-column: 1 / -1">Description (FR)<textarea name="description"></textarea></label>
+    <label>Type en anglais (ex : Website)<input name="kind_en"></label>
+    <label style="grid-column: 1 / -1">Description en anglais (EN)<textarea name="description_en"></textarea></label>
     <label>Ordre<input type="number" name="position" value="{{ projects|length }}"></label>
     <button type="submit">Ajouter le projet</button>
   </form>
@@ -53,7 +55,7 @@
     {% for p in projects %}
     <div class="row">
       <div class="thumb">{% if p.logo_url %}<img src="{{ p.logo_url }}" alt="">{% else %}{{ p.name[:2]|upper }}{% endif %}</div>
-      <div style="flex: 1 1 240px"><strong>{{ p.name }}</strong><br><span class="muted" style="font-size: 14px">{{ p.kind }} · Via {{ p.via or '—' }}</span></div>
+      <div style="flex: 1 1 240px"><strong>{{ p.name }}</strong><br><span class="muted" style="font-size: 14px">{{ p.kind }} · Via {{ p.via or '—' }}{% if not p.description_en %} · <span style="color: #E8C27A">traduction EN manquante</span>{% endif %}</span></div>
       <form method="post" action="{{ url_for('delete_item', table='projects', item_id=p.id) }}" onsubmit='return confirm({{ ("Supprimer " ~ p.name ~ " ?")|tojson }})'>
         <input type="hidden" name="csrf" value="{{ csrf_token() }}">
         <button class="danger" type="submit">Supprimer</button>
@@ -66,7 +68,9 @@
           <label>Type<input name="kind" value="{{ p.kind or '' }}"></label>
           <label>Via<input name="via" value="{{ p.via or '' }}"></label>
           <label>Nouveau logo<input type="file" name="logo" accept="image/*"></label>
-          <label style="grid-column: 1 / -1">Description<textarea name="description">{{ p.description or '' }}</textarea></label>
+          <label style="grid-column: 1 / -1">Description (FR)<textarea name="description">{{ p.description or '' }}</textarea></label>
+          <label>Type en anglais<input name="kind_en" value="{{ p.kind_en or '' }}"></label>
+          <label style="grid-column: 1 / -1">Description en anglais (EN)<textarea name="description_en">{{ p.description_en or '' }}</textarea></label>
           <label>Ordre<input type="number" name="position" value="{{ p.position }}"></label>
           <button type="submit">Enregistrer</button>
         </form>
@@ -125,7 +129,11 @@
     <input type="hidden" name="csrf" value="{{ csrf_token() }}">
     <label style="grid-column: 1 / -1">Titre<input name="title" required></label>
     <label style="grid-column: 1 / -1">Description Google (150 caractères environ)<input name="description" maxlength="180"></label>
+    <label>Langue
+      <select name="lang"><option value="fr">Français (FR)</option><option value="en">Anglais (EN)</option></select>
+    </label>
     <label>Adresse (facultatif, créée depuis le titre)<input name="slug" placeholder="mon-article"></label>
+    <label>Version dans l'autre langue (adresse)<input name="translation_slug" placeholder="adresse-de-l-autre-article"></label>
     <label>Image de couverture<input type="file" name="cover" accept="image/*"></label>
     <label style="grid-column: 1 / -1">Contenu<textarea name="content" style="min-height: 260px" required></textarea></label>
     <label style="flex-direction: row; align-items: center; gap: 8px"><input type="checkbox" name="published" checked> Publier tout de suite</label>
@@ -135,8 +143,8 @@
     {% for a in posts %}
     <div class="row">
       <div class="thumb">{% if a.cover_url %}<img src="{{ a.cover_url }}" alt="" style="object-fit: cover">{% else %}✎{% endif %}</div>
-      <div style="flex: 1 1 260px"><strong>{{ a.title }}</strong><br><span class="muted" style="font-size: 14px">{{ 'Publié' if a.published else 'Brouillon' }} · /blog/{{ a.slug }}</span></div>
-      <a class="btn btn-ghost" style="padding: 8px 14px; font-size: 14px" href="{{ url_for('post', slug=a.slug) }}" target="_blank">Voir</a>
+      <div style="flex: 1 1 260px"><strong>{{ a.title }}</strong><br><span class="muted" style="font-size: 14px">{{ (a.lang or 'fr')|upper }} · {{ 'Publié' if a.published else 'Brouillon' }} · {{ '/en' if a.lang == 'en' }}/blog/{{ a.slug }}</span></div>
+      <a class="btn btn-ghost" style="padding: 8px 14px; font-size: 14px" href="{{ url_for('post_en' if a.lang == 'en' else 'post', slug=a.slug) }}" target="_blank">Voir</a>
       <form method="post" action="{{ url_for('delete_item', table='posts', item_id=a.id) }}" onsubmit='return confirm("Supprimer cet article ?")'>
         <input type="hidden" name="csrf" value="{{ csrf_token() }}">
         <button class="danger" type="submit">Supprimer</button>
@@ -147,7 +155,11 @@
           <input type="hidden" name="csrf" value="{{ csrf_token() }}">
           <label style="grid-column: 1 / -1">Titre<input name="title" value="{{ a.title }}" required></label>
           <label style="grid-column: 1 / -1">Description Google<input name="description" value="{{ a.description or '' }}" maxlength="180"></label>
+          <label>Langue
+            <select name="lang"><option value="fr" {{ 'selected' if (a.lang or 'fr') == 'fr' }}>Français (FR)</option><option value="en" {{ 'selected' if a.lang == 'en' }}>Anglais (EN)</option></select>
+          </label>
           <label>Adresse<input name="slug" value="{{ a.slug }}"></label>
+          <label>Version dans l'autre langue (adresse)<input name="translation_slug" value="{{ a.translation_slug or '' }}"></label>
           <label>Nouvelle image de couverture<input type="file" name="cover" accept="image/*"></label>
           <label style="grid-column: 1 / -1">Contenu<textarea name="content" style="min-height: 320px">{{ a.content or '' }}</textarea></label>
           <label style="flex-direction: row; align-items: center; gap: 8px"><input type="checkbox" name="published" {{ 'checked' if a.published }}> Publié</label>

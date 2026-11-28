@@ -50,6 +50,9 @@ p { margin: 0; }
 .nav a:hover, .nav a.active { color: var(--gold); }
 .nav a.active { font-weight: 600; }
 .nav .btn { padding: 10px 20px; font-size: 15px; color: #0E0E10; }
+.lang-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted2); border: 1px solid var(--line2); border-radius: 999px; padding: 6px 12px; }
+.lang-switch strong { color: var(--gold); }
+.lang-switch a { color: var(--muted); }
 
 /* Accueil */
 .hero { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 112px; }

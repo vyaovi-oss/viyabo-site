@@ -3,6 +3,8 @@
 SEED_POSTS = [
     {
         "slug": "marketing-influence-togo-guide-2027",
+        "lang": "fr",
+        "translation": "influencer-marketing-togo-guide-2027",
         "title": "Marketing d'influence au Togo : le guide complet pour les marques en 2027",
         "description": "Chiffres clés, réseaux sociaux, budget, choix des créateurs et erreurs à éviter : tout ce qu'une marque doit savoir pour réussir une campagne d'influence au Togo en 2027.",
         "date": "2026-11-28",
@@ -109,5 +111,116 @@ Le marketing d'influence au Togo est en pleine croissance : l'audience en ligne 
 Vous voulez lancer une campagne d'influence au Togo ? Avec **Influence228**, nous sélectionnons les créateurs, gérons la campagne de A à Z et vous envoyons un rapport détaillé. [Contactez-moi](/contact) ou découvrez l'agence sur [influence228.com](https://influence228.com).
 
 *Sources : DataReportal, Digital 2027 Togo ; NapoleonCat, utilisateurs des réseaux sociaux au Togo (septembre 2026) ; Le360 Afrique sur CreaConnex (septembre 2026) ; AllAfrica sur le programme INFLU'PRENEUR (février 2026).*""",
+    },
+    {
+        "slug": "influencer-marketing-togo-guide-2027",
+        "lang": "en",
+        "translation": "marketing-influence-togo-guide-2027",
+        "title": "Influencer Marketing in Togo: The Complete 2027 Guide for Brands",
+        "description": "Key figures, social platforms, budget, choosing creators and mistakes to avoid: everything a brand needs to know to run a successful influencer campaign in Togo in 2027.",
+        "date": "2026-11-28",
+        "content": """In Togo, brands that want to reach young people no longer rely only on radio, TV or billboards. They work with **content creators** that their audience follows every day on Facebook, TikTok, Instagram and WhatsApp.
+
+I'm Victor Yaovi, founder of **Influence228**, an influencer marketing agency based in Lomé. In this guide, I explain how influencer marketing works in Togo in 2027, how much to budget, how to choose the right creators and which mistakes to avoid.
+
+## Why influencer marketing works in Togo
+
+### A fast-growing online audience
+
+According to DataReportal's Digital 2027 report, Togo had **3.94 million internet users at the end of 2026**, around 39.5% of the population. Every year, hundreds of thousands more Togolese people come online, mostly on their phones.
+
+On social media, **Facebook is still the giant**: NapoleonCat counted about **1.32 million Facebook users in Togo** in September 2026, and about **243,000 on Instagram**, with 18–24 year-olds as the largest age group.
+
+### A very young population
+
+Togo is a young country. People aged 18–34 make up the core of the social media audience. This audience trusts someone they follow every day more than a traditional ad.
+
+### An industry that is becoming professional
+
+Togolese influencer marketing is getting more structured. In Lomé, the **CreaConnex** event brings together creators, brands and digital professionals every year, with telecom operators such as Yas Togo among its partners. Programs like **INFLU'PRENEUR**, backed by Expertise France, also train creators in storytelling and monetization.
+
+For brands, that's good news: there are more and more reliable creators to work with.
+
+## Which social platforms to use in Togo
+
+- **Facebook**: the most used platform. Ideal for reaching a broad audience, including 25–45 year-olds.
+- **TikTok**: the platform of 16–30 year-olds. Perfect for short videos, challenges and fast awareness.
+- **Instagram**: smaller, but popular with an urban audience in Lomé. Great for fashion, beauty, food and lifestyle.
+- **WhatsApp**: creators' WhatsApp Status is a powerful and often overlooked channel, especially for local offers.
+- **YouTube**: useful for long-form content, product reviews and tutorials.
+
+The right choice depends on your target. A cosmetics brand won't run the same campaign as a bank or a telecom operator.
+
+## Micro-influencers or celebrities?
+
+### Celebrities and big creators
+
+They bring **massive visibility** and a strong brand image effect. They suit product launches and large national campaigns. They cost more, and engagement is often lower in proportion.
+
+### Micro-influencers
+
+These creators have smaller but very close-knit communities. Their advantages: **higher engagement**, an often local audience and a much more affordable cost. For an SME, a shop or a restaurant in Lomé, they are often the best value for money.
+
+**My advice:** for a first campaign, combine one well-known creator for visibility with several micro-influencers for credibility and sales.
+
+## How much does an influencer campaign cost in Togo?
+
+There is no official rate card. The price depends on several factors:
+
+- the **size and engagement** of the creator's community;
+- the **format**: a post, a TikTok video, a series of WhatsApp Status updates, an event appearance;
+- the **length** of the collaboration: a single post or a partnership over several months;
+- **usage rights**: can you reuse the video in your ads?
+- **exclusivity**: does the creator agree not to work with your competitors?
+
+What matters most isn't the price of a post, but the **results**: visits, WhatsApp messages, sales, sign-ups. An agency helps you negotiate fair rates and measure those results.
+
+## How to choose the right influencer
+
+### 1. Check that the audience is in Togo
+
+Many Togolese creators have part of their audience abroad. If you sell in Lomé, ask for **audience statistics by country and city**.
+
+### 2. Spot fake followers
+
+A large follower count means nothing if part of it is fake. Analytics tools show that some accounts have a significant share of fake followers. Read the **comments**: are they real people reacting to the content?
+
+### 3. Look at the engagement rate
+
+A creator with 10,000 very active followers can deliver more than one with 100,000 passive followers. Compare **likes, comments, shares and views** with the follower count.
+
+### 4. Make sure their values match your brand
+
+The creator will speak on your behalf. Their humor, style and past posts must fit your brand image.
+
+## Steps to a successful campaign
+
+1. **Set a clear goal**: awareness, sales, app downloads, store visits.
+2. **Define your target**: age, city, interests.
+3. **Select creators** based on audience, engagement and image.
+4. **Write a simple brief**: key message, what to say and not say, dates, link or promo code.
+5. **Let creators speak in their own style**: that's what makes the content credible.
+6. **Track results** with a promo code, a tracked link or a dedicated WhatsApp number.
+7. **Report** and keep the best creators for your next campaigns.
+
+## Mistakes to avoid
+
+- **Choosing a creator only for their follower count.**
+- **Forcing a word-for-word ad script**: audiences notice immediately.
+- **Not measuring anything**: without a promo code or tracked link, you can't know if it worked.
+- **Running a single post**: influence works better over time.
+- **Skipping contracts**: dates, content, usage rights and payment must be in writing.
+
+## What about Senegal, Côte d'Ivoire and Benin?
+
+Many brands want to reach several West African countries. The same principles apply, but each country has its own creators, humor and favorite platforms. Based between Lomé and Dakar, I work with creators in Togo and Senegal, which makes consistent multi-country campaigns possible.
+
+## Conclusion
+
+Influencer marketing in Togo is growing fast: the online audience is expanding, creators are becoming more professional, and brands that start early gain an edge. The keys to success: **a clear goal, the right creators and precise tracking of results**.
+
+Want to launch an influencer campaign in Togo? With **Influence228**, we select the creators, manage the campaign from A to Z and send you a detailed report. [Contact me](/en/contact) or discover the agency at [influence228.com](https://influence228.com).
+
+*Sources: DataReportal, Digital 2027 Togo; NapoleonCat, social media users in Togo (September 2026); Le360 Afrique on CreaConnex (September 2026); AllAfrica on the INFLU'PRENEUR program (February 2026).*""",
     },
 ]

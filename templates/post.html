@@ -1,42 +1,49 @@
 {% extends "base.html" %}
 {% block title %}{{ p.title }} | VIYABO{% endblock %}
 {% block description %}{{ p.description or p.title }}{% endblock %}
+{% block og_title %}{{ p.title }}{% endblock %}
 {% block head %}
-<link rel="canonical" href="https://www.viyabo.me{{ url_for('post', slug=p.slug) }}">
 <meta property="og:type" content="article">
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": p.title,
   "description": p.description or "",
+  "inLanguage": lang,
   "datePublished": (p.created_at or "")[:10],
-  "author": {"@type": "Person", "name": "Victor Yaovi Boimah", "url": "https://www.viyabo.me/a-propos"},
+  "author": {"@type": "Person", "name": "Victor Yaovi Boimah", "url": SITE_URL ~ L('about')},
   "publisher": {"@type": "Person", "name": "VIYABO"},
-  "mainEntityOfPage": "https://www.viyabo.me" ~ url_for('post', slug=p.slug)
+  "mainEntityOfPage": SITE_URL ~ L('post', slug=p.slug)
 }|tojson }}</script>
 {% endblock %}
 {% block content %}
 <article class="wrap article">
-  <a href="{{ url_for('blog') }}" class="back">← Tous les articles</a>
-  <p class="kicker">{{ date_fr(p.created_at) }} · {{ reading_time(p.content) }} min de lecture</p>
+  <a href="{{ L('blog') }}" class="back">{{ _('all_posts') }}</a>
+  <p class="kicker">{{ date_fmt(p.created_at) }} · {{ reading_time(p.content) }} {{ _('read_time') }}</p>
   <h1>{{ p.title }}</h1>
   <div class="author">
     <img src="{{ url_for('static', filename='img/victor.jpg') }}" alt="" width="44" height="44">
-    <div><strong>Victor Yaovi</strong><br><span class="muted">Fondateur de Viyabo Média et Influence228</span></div>
+    <div><strong>Victor Yaovi</strong><br><span class="muted">{{ _('author_role') }}</span></div>
   </div>
+  {% if has_translation %}
+  <p class="muted" style="font-size: 15px">
+    {% if lang == 'fr' %}🇬🇧 <a href="{{ alt_en }}" hreflang="en" lang="en">Read this article in English</a>
+    {% else %}🇫🇷 <a href="{{ alt_fr }}" hreflang="fr" lang="fr">Lire cet article en français</a>{% endif %}
+  </p>
+  {% endif %}
   {% if p.cover_url %}<img class="cover" src="{{ p.cover_url }}" alt="{{ p.title }}">{% endif %}
   <div class="article-body">
     {{ render_article(p.content) }}
   </div>
   <div class="article-cta">
-    <h2>Un projet de campagne ?</h2>
-    <p>Influence, publicité, contenus : parlons de votre marque.</p>
-    <a class="btn btn-gold" href="https://wa.me/221772063600">Discuter sur WhatsApp</a>
+    <h2>{{ _('post_cta_title') }}</h2>
+    <p>{{ _('post_cta_text') }}</p>
+    <a class="btn btn-gold" href="https://wa.me/221772063600">{{ _('post_cta_btn') }}</a>
   </div>
   {% if others %}
   <div class="stack" style="gap: 16px; margin-top: 56px">
-    <h2 style="font-size: 26px">À lire aussi</h2>
-    {% for o in others %}<a href="{{ url_for('post', slug=o.slug) }}" style="font-weight: 600; text-decoration: none">{{ o.title }} →</a>{% endfor %}
+    <h2 style="font-size: 26px">{{ _('read_also') }}</h2>
+    {% for o in others %}<a href="{{ L('post', slug=o.slug) }}" style="font-weight: 600; text-decoration: none">{{ o.title }} →</a>{% endfor %}
   </div>
   {% endif %}
 </article>

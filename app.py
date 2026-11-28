@@ -17,9 +17,10 @@ from functools import wraps
 from markupsafe import Markup
 
 from flask import (Flask, render_template, request, redirect, url_for,
-                   session, flash, abort, Response)
+                   session, flash, abort, Response, g)
 
 from posts_seed import SEED_POSTS
+from i18n import T, SEED_PROJECTS_EN
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-a-changer")
@@ -108,8 +109,23 @@ def init_db():
         id {pk}, slug TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
         description TEXT, cover_url TEXT, content TEXT,
         published INTEGER DEFAULT 1, created_at TEXT)""", commit=True)
+    # Colonnes ajoutées pour la version anglaise
+    add_column("projects", "kind_en", "TEXT")
+    add_column("projects", "description_en", "TEXT")
+    add_column("posts", "lang", "TEXT DEFAULT 'fr'")
+    add_column("posts", "translation_slug", "TEXT")
 
     seed_and_dedupe()
+
+
+def add_column(table, column, definition):
+    if IS_POSTGRES:
+        query(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {definition}", commit=True)
+    else:
+        try:
+            query(f"ALTER TABLE {table} ADD COLUMN {column} {definition}", commit=True)
+        except sqlite3.OperationalError:
+            pass  # la colonne existe déjà
 
 
 SEED_PROJECTS = [
@@ -162,10 +178,20 @@ def seed_and_dedupe():
         for post in SEED_POSTS:
             cur.execute(f"SELECT id FROM posts WHERE slug = {ph}", (post["slug"],))
             if not cur.fetchone():
-                cur.execute("INSERT INTO posts (slug, title, description, content, published, created_at) "
-                            f"VALUES ({ph}, {ph}, {ph}, {ph}, 1, {ph})",
+                cur.execute("INSERT INTO posts (slug, title, description, content, published, "
+                            "created_at, lang, translation_slug) "
+                            f"VALUES ({ph}, {ph}, {ph}, {ph}, 1, {ph}, {ph}, {ph})",
                             (post["slug"], post["title"], post["description"],
-                             post["content"], post["date"]))
+                             post["content"], post["date"], post["lang"], post["translation"]))
+            else:
+                cur.execute(f"UPDATE posts SET translation_slug = {ph} "
+                            f"WHERE slug = {ph} AND translation_slug IS NULL",
+                            (post["translation"], post["slug"]))
+        cur.execute("UPDATE posts SET lang = 'fr' WHERE lang IS NULL")
+        for name, (kind_en, desc_en) in SEED_PROJECTS_EN.items():
+            cur.execute(f"UPDATE projects SET kind_en = {ph}, description_en = {ph} "
+                        f"WHERE name = {ph} AND description_en IS NULL",
+                        (kind_en, desc_en, name))
         conn.commit()
     finally:
         conn.close()
@@ -334,9 +360,10 @@ def safe_upload(field, folder):
 def add_project():
     f = request.form
     logo = safe_upload("logo", "projets")
-    query("INSERT INTO projects (name, kind, via, description, logo_url, position) "
-          "VALUES (?, ?, ?, ?, ?, ?)",
-          (f["name"], f.get("kind"), f.get("via"), f.get("description"), logo,
+    query("INSERT INTO projects (name, kind, via, description, kind_en, description_en, "
+          "logo_url, position) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+          (f["name"], f.get("kind"), f.get("via"), f.get("description"),
+           f.get("kind_en"), f.get("description_en"), logo,
            int(f.get("position") or 0)), commit=True)
     flash("Projet ajouté.")
     return redirect(url_for("admin_home") + "#projets")
@@ -349,9 +376,10 @@ def edit_project(pid):
     logo = safe_upload("logo", "projets")
     if logo:
         query("UPDATE projects SET logo_url=? WHERE id=?", (logo, pid), commit=True)
-    query("UPDATE projects SET name=?, kind=?, via=?, description=?, position=? "
-          "WHERE id=?",
+    query("UPDATE projects SET name=?, kind=?, via=?, description=?, kind_en=?, "
+          "description_en=?, position=? WHERE id=?",
           (f["name"], f.get("kind"), f.get("via"), f.get("description"),
+           f.get("kind_en"), f.get("description_en"),
            int(f.get("position") or 0), pid), commit=True)
     flash("Projet modifié.")
     return redirect(url_for("admin_home") + "#projets")
@@ -409,16 +437,26 @@ def unique_slug(base, exclude_id=None):
         slug = f"{base}-{n}"; n += 1
 
 
+def link_translation(slug, other_slug):
+    """Relie deux articles (FR <-> EN) dans les deux sens."""
+    other_slug = (other_slug or "").strip() or None
+    query("UPDATE posts SET translation_slug=? WHERE slug=?", (other_slug, slug), commit=True)
+    if other_slug:
+        query("UPDATE posts SET translation_slug=? WHERE slug=?", (slug, other_slug), commit=True)
+
+
 @app.route("/admin/posts/add", methods=["POST"])
 @admin_required
 def add_post():
     f = request.form
     slug = unique_slug(slugify(f.get("slug") or f["title"]))
     cover = safe_upload("cover", "blog")
-    query("INSERT INTO posts (slug, title, description, cover_url, content, published, created_at) "
-          "VALUES (?, ?, ?, ?, ?, ?, ?)",
+    lang = "en" if f.get("lang") == "en" else "fr"
+    query("INSERT INTO posts (slug, title, description, cover_url, content, published, "
+          "created_at, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
           (slug, f["title"], f.get("description"), cover, f.get("content"),
-           1 if f.get("published") else 0, date.today().isoformat()), commit=True)
+           1 if f.get("published") else 0, date.today().isoformat(), lang), commit=True)
+    link_translation(slug, f.get("translation_slug"))
     flash("Article enregistré.")
     return redirect(url_for("admin_home") + "#blog")
 
@@ -427,13 +465,22 @@ def add_post():
 @admin_required
 def edit_post(pid):
     f = request.form
+    old = query("SELECT slug FROM posts WHERE id=?", (pid,), one=True)
+    if not old:
+        abort(404)
     slug = unique_slug(slugify(f.get("slug") or f["title"]), exclude_id=pid)
     cover = safe_upload("cover", "blog")
     if cover:
         query("UPDATE posts SET cover_url=? WHERE id=?", (cover, pid), commit=True)
-    query("UPDATE posts SET slug=?, title=?, description=?, content=?, published=? WHERE id=?",
+    lang = "en" if f.get("lang") == "en" else "fr"
+    query("UPDATE posts SET slug=?, title=?, description=?, content=?, published=?, lang=? "
+          "WHERE id=?",
           (slug, f["title"], f.get("description"), f.get("content"),
-           1 if f.get("published") else 0, pid), commit=True)
+           1 if f.get("published") else 0, lang, pid), commit=True)
+    if slug != old["slug"]:  # garder les liens de traduction à jour
+        query("UPDATE posts SET translation_slug=? WHERE translation_slug=?",
+              (slug, old["slug"]), commit=True)
+    link_translation(slug, f.get("translation_slug"))
     flash("Article modifié.")
     return redirect(url_for("admin_home") + "#blog")
 
@@ -450,61 +497,168 @@ def delete_item(table, item_id):
     return redirect(url_for("admin_home") + anchors[table])
 
 
+# ---------------------------------------------------------------- Langues
+SITE_URL = os.environ.get("SITE_URL", "https://www.viyabo.me")
+
+PAGES = {  # nom : (adresse FR, adresse EN)
+    "home": ("/", "/en"),
+    "about": ("/a-propos", "/en/about"),
+    "work": ("/realisations", "/en/work"),
+    "blog": ("/blog", "/en/blog"),
+    "contact": ("/contact", "/en/contact"),
+}
+
+
+@app.before_request
+def detect_lang():
+    p = request.path
+    g.lang = "en" if (p == "/en" or p.startswith("/en/")) else "fr"
+    g.alt = None
+
+
+def L(name, **kw):
+    """Lien vers une page dans la langue en cours."""
+    return url_for(name + ("_en" if g.get("lang") == "en" else ""), **kw)
+
+
+def tr(key):
+    lang = g.get("lang", "fr")
+    return T[lang].get(key, T["fr"].get(key, key))
+
+
+def pick(row, field):
+    """Champ anglais s'il existe, sinon le français."""
+    if g.get("lang") == "en" and row.get(field + "_en"):
+        return row[field + "_en"]
+    return row.get(field)
+
+
+def date_fmt(iso):
+    if g.get("lang") == "en":
+        months = ["January", "February", "March", "April", "May", "June", "July",
+                  "August", "September", "October", "November", "December"]
+        try:
+            y, m, d = (int(x) for x in str(iso)[:10].split("-"))
+            return f"{months[m - 1]} {d}, {y}"
+        except Exception:
+            return iso or ""
+    return date_fr(iso)
+
+
+@app.context_processor
+def inject_lang():
+    lang = g.get("lang", "fr")
+    alt = g.get("alt") or {}
+    return {"lang": lang, "_": tr, "L": L, "pick": pick, "date_fmt": date_fmt,
+            "alt_fr": alt.get("fr"), "alt_en": alt.get("en"), "SITE_URL": SITE_URL}
+
+
+def page_alt(name):
+    fr, en = PAGES[name]
+    g.alt = {"fr": fr, "en": en}
+
+
+def register(name, view, extra=""):
+    fr, en = PAGES[name]
+    app.add_url_rule(fr + extra, name, view)
+    app.add_url_rule(en + extra, name + "_en", view)
+
+
 # ---------------------------------------------------------------- Pages
-@app.route("/")
 def home():
+    page_alt("home")
     clients = query("SELECT * FROM clients ORDER BY position, id")
     return render_template("index.html", clients=clients, page="accueil")
 
 
-@app.route("/a-propos")
 def about():
+    page_alt("about")
     return render_template("apropos.html", page="apropos")
 
 
-@app.route("/realisations")
 def work():
+    page_alt("work")
     return render_template(
         "realisations.html", page="realisations",
         projects=query("SELECT * FROM projects ORDER BY position, id"),
         gallery=query("SELECT * FROM gallery ORDER BY position, id DESC"))
 
 
-@app.route("/contact")
 def contact():
+    page_alt("contact")
     return render_template("contact.html", page="contact")
 
 
-@app.route("/blog")
 def blog():
-    posts = query("SELECT * FROM posts WHERE published=1 ORDER BY created_at DESC, id DESC")
+    page_alt("blog")
+    posts = query("SELECT * FROM posts WHERE published=1 AND lang=? "
+                  "ORDER BY created_at DESC, id DESC", (g.lang,))
     return render_template("blog.html", page="blog", posts=posts)
 
 
-@app.route("/blog/<slug>")
 def post(slug):
     p = query("SELECT * FROM posts WHERE slug=?", (slug,), one=True)
     if not p or (not p["published"] and not session.get("admin")):
         abort(404)
+    if (p.get("lang") or "fr") != g.lang:  # mauvaise langue : bonne adresse
+        return redirect(url_for("post_en" if p.get("lang") == "en" else "post", slug=slug), 301)
+    other = None
+    if p.get("translation_slug"):
+        other = query("SELECT slug, lang FROM posts WHERE slug=? AND published=1",
+                      (p["translation_slug"],), one=True)
+    fr_blog, en_blog = PAGES["blog"]
+    if g.lang == "fr":
+        g.alt = {"fr": f"{fr_blog}/{slug}",
+                 "en": f"{en_blog}/{other['slug']}" if other else en_blog}
+    else:
+        g.alt = {"en": f"{en_blog}/{slug}",
+                 "fr": f"{fr_blog}/{other['slug']}" if other else fr_blog}
+    g.has_translation = bool(other)
     others = query("SELECT slug, title, created_at FROM posts WHERE published=1 AND id<>? "
-                   "ORDER BY created_at DESC, id DESC LIMIT 3", (p["id"],))
-    return render_template("post.html", page="blog", p=p, others=others)
+                   "AND lang=? ORDER BY created_at DESC, id DESC LIMIT 3", (p["id"], g.lang))
+    return render_template("post.html", page="blog", p=p, others=others,
+                           has_translation=bool(other))
 
 
-SITE_URL = os.environ.get("SITE_URL", "https://www.viyabo.me")
+register("home", home)
+register("about", about)
+register("work", work)
+register("contact", contact)
+register("blog", blog)
+app.add_url_rule("/blog/<slug>", "post", post)
+app.add_url_rule("/en/blog/<slug>", "post_en", post)
 
 
 @app.route("/sitemap.xml")
 def sitemap():
-    urls = [("/", None), ("/a-propos", None), ("/realisations", None),
-            ("/blog", None), ("/contact", None)]
-    for p in query("SELECT slug, created_at FROM posts WHERE published=1"):
-        urls.append((f"/blog/{p['slug']}", p["created_at"]))
-    items = "".join(
-        f"<url><loc>{SITE_URL}{u}</loc>" + (f"<lastmod>{d[:10]}</lastmod>" if d else "") + "</url>"
-        for u, d in urls)
+    def entry(fr, en, d=None):
+        alts = ""
+        if fr and en:
+            alts = (f'<xhtml:link rel="alternate" hreflang="fr" href="{SITE_URL}{fr}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}{en}"/>')
+        lm = f"<lastmod>{d[:10]}</lastmod>" if d else ""
+        out = ""
+        for u in (fr, en):
+            if u:
+                out += f"<url><loc>{SITE_URL}{u}</loc>{lm}{alts}</url>"
+        return out
+
+    items = "".join(entry(fr, en) for fr, en in PAGES.values())
+    posts = {p["slug"]: p for p in query(
+        "SELECT slug, lang, translation_slug, created_at FROM posts WHERE published=1")}
+    done = set()
+    for slug, p in posts.items():
+        if slug in done:
+            continue
+        twin = posts.get(p["translation_slug"]) if p["translation_slug"] else None
+        fr_p = p if (p["lang"] or "fr") == "fr" else twin
+        en_p = p if p["lang"] == "en" else twin
+        items += entry(f"/blog/{fr_p['slug']}" if fr_p else None,
+                       f"/en/blog/{en_p['slug']}" if en_p else None, p["created_at"])
+        done.update(x["slug"] for x in (fr_p, en_p) if x)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + items + "</urlset>")
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">' + items + "</urlset>")
     return Response(xml, mimetype="application/xml")
 
 

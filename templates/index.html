@@ -2,31 +2,31 @@
 {% block content %}
 <section class="wrap hero">
   <div class="hero-text">
-    <p class="eyebrow">Web Entrepreneur · Dakar – Lomé</p>
-    <h1>Victor Yaovi Boimah<br><span>alias VIYABO</span></h1>
-    <p class="lead">J'aide les marques à se faire connaître en Afrique de l'Ouest grâce au marketing digital et à l'influence.</p>
+    <p class="eyebrow">{{ _('eyebrow') }}</p>
+    <h1>Victor Yaovi Boimah<br><span>{{ _('alias') }}</span></h1>
+    <p class="lead">{{ _('hero_lead') }}</p>
     <div class="btn-row">
-      <a class="btn btn-gold" href="https://wa.me/221772063600">Discutons sur WhatsApp</a>
-      <a class="btn btn-ghost" href="{{ url_for('work') }}">Voir mes projets</a>
+      <a class="btn btn-gold" href="https://wa.me/221772063600">{{ _('cta_whatsapp') }}</a>
+      <a class="btn btn-ghost" href="{{ L('work') }}">{{ _('cta_projects') }}</a>
     </div>
   </div>
   <div class="hero-photo">
-    <img src="{{ url_for('static', filename='img/victor.jpg') }}" alt="Victor Yaovi Boimah, alias VIYABO" width="340" height="420">
+    <img src="{{ url_for('static', filename='img/victor.jpg') }}" alt="Victor Yaovi Boimah, VIYABO" width="340" height="420">
   </div>
 </section>
 
 <section class="wrap section stack" style="padding-top: 0">
-  <h2 class="h2">Mes entreprises</h2>
+  <h2 class="h2">{{ _('companies') }}</h2>
   <div class="grid">
     <div class="card">
-      <p class="kicker">Fondateur &amp; CEO · Dakar · depuis 2023</p>
+      <p class="kicker">{{ _('vm_kicker') }}</p>
       <h3>Viyabo Média</h3>
-      <p>Agence de marketing digital basée à Dakar : publicité digitale (Meta, Google, TikTok), création de contenu, création de sites et stratégie digitale pour les entreprises.</p>
+      <p>{{ _('vm_text') }}</p>
     </div>
     <div class="card">
-      <p class="kicker">Fondateur &amp; CEO · Lomé · depuis 2026</p>
+      <p class="kicker">{{ _('i228_kicker') }}</p>
       <h3>Influence228</h3>
-      <p>Agence de marketing d'influence qui connecte les marques, entreprises et institutions avec des créateurs qualifiés : sélection, gestion de campagnes, contenu et reporting. Marques signées : Moneco, Kaera Cosmétique.</p>
+      <p>{{ _('i228_text') }}</p>
       <a href="https://influence228.com" style="font-weight: 600; text-decoration: none">influence228.com →</a>
     </div>
   </div>
@@ -34,7 +34,7 @@
 
 <section class="section section-alt">
   <div class="wrap stack" style="gap: 28px">
-    <h2 class="h2" style="font-size: 32px">Ils m'ont fait confiance</h2>
+    <h2 class="h2" style="font-size: 32px">{{ _('trusted') }}</h2>
     <div class="clients">
       {% for c in clients %}
       <div class="client">

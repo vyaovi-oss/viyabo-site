@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Contact – Victor Yaovi, VIYABO{% endblock %}
+{% block title %}{{ _('contact_title') }} – Victor Yaovi, VIYABO{% endblock %}
 {% block content %}
 {% include "_cta.html" %}
 <section class="wrap" style="padding-bottom: 112px">
   <div class="grid-sm">
-    <div class="card"><p class="kicker">WhatsApp</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">+221 77 206 36 00</p><a href="https://wa.me/221772063600" style="font-weight: 600; text-decoration: none">Écrire sur WhatsApp →</a></div>
-    <div class="card"><p class="kicker">Basé à</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">Dakar, Sénégal · Lomé, Togo</p></div>
-    <div class="card"><p class="kicker">Email</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">Bientôt : contact@viyabo.me</p></div>
-    <div class="card"><p class="kicker">GitHub</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">vyaovi-oss</p><a href="https://github.com/vyaovi-oss" style="font-weight: 600; text-decoration: none">Voir mon GitHub →</a></div>
+    <div class="card"><p class="kicker">WhatsApp</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">+221 77 206 36 00</p><a href="https://wa.me/221772063600" style="font-weight: 600; text-decoration: none">{{ _('write_whatsapp') }}</a></div>
+    <div class="card"><p class="kicker">{{ _('based_in') }}</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">{{ _('based_val') }}</p></div>
+    <div class="card"><p class="kicker">Email</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">{{ _('email_soon') }}</p></div>
+    <div class="card"><p class="kicker">GitHub</p><p style="font-size: 20px; font-weight: 600; color: var(--text)">vyaovi-oss</p><a href="https://github.com/vyaovi-oss" style="font-weight: 600; text-decoration: none">{{ _('see_github') }}</a></div>
   </div>
 </section>
 {% endblock %}
