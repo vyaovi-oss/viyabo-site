@@ -1,15 +1,4 @@
 {
-  "regions": ["fra1"],
-  "builds": [
-    { "src": "app.py", "use": "@vercel/python" },
-    { "src": "static/**", "use": "@vercel/static" }
-  ],
-  "routes": [
-    {
-      "src": "/static/(.*)",
-      "headers": { "cache-control": "public, max-age=604800" },
-      "dest": "/static/$1"
-    },
-    { "src": "/(.*)", "dest": "app.py" }
-  ]
+  "builds": [{ "src": "app.py", "use": "@vercel/python" }],
+  "routes": [{ "src": "/(.*)", "dest": "app.py" }]
 }
