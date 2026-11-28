@@ -19,15 +19,15 @@
   <h2 class="h2">{{ _('companies') }}</h2>
   <div class="grid">
     <div class="card">
-      <div class="company-head">
-        {% if settings.get('logo_viyabo') %}<div class="company-logo"><img src="{{ settings['logo_viyabo'] }}" alt="Logo Viyabo Média"></div>{% endif %}
+      <div class="company-head" style="display: flex; align-items: center; gap: 18px">
+        {% if settings.get('logo_viyabo') %}<div class="company-logo" style="width: 76px; height: 76px; flex-shrink: 0; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; box-sizing: border-box"><img src="{{ settings['logo_viyabo'] }}" alt="Logo Viyabo Média" style="max-width: 100%; max-height: 100%; object-fit: contain"></div>{% endif %}
         <div><p class="kicker">{{ _('vm_kicker') }}</p><h3>Viyabo Média</h3></div>
       </div>
       <p>{{ _('vm_text') }}</p>
     </div>
     <div class="card">
-      <div class="company-head">
-        {% if settings.get('logo_influence228') %}<div class="company-logo"><img src="{{ settings['logo_influence228'] }}" alt="Logo Influence228"></div>{% endif %}
+      <div class="company-head" style="display: flex; align-items: center; gap: 18px">
+        {% if settings.get('logo_influence228') %}<div class="company-logo" style="width: 76px; height: 76px; flex-shrink: 0; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; box-sizing: border-box"><img src="{{ settings['logo_influence228'] }}" alt="Logo Influence228" style="max-width: 100%; max-height: 100%; object-fit: contain"></div>{% endif %}
         <div><p class="kicker">{{ _('i228_kicker') }}</p><h3>Influence228</h3></div>
       </div>
       <p>{{ _('i228_text') }}</p>

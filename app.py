@@ -657,6 +657,19 @@ def date_fmt(iso):
     return date_fr(iso)
 
 
+def _asset_version():
+    import hashlib
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "static", "css", "style.css"), "rb") as fh:
+            return hashlib.md5(fh.read()).hexdigest()[:8]
+    except OSError:
+        return "1"
+
+
+ASSET_V = _asset_version()
+app.jinja_env.globals["ASSET_V"] = ASSET_V
+
+
 @app.context_processor
 def inject_lang():
     lang = g.get("lang", "fr")
