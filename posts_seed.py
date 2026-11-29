@@ -223,4 +223,124 @@ Want to launch an influencer campaign in Togo? With **Influence228**, we select 
 
 *Sources: DataReportal, Digital 2027 Togo; NapoleonCat, social media users in Togo (September 2026); Le360 Afrique on CreaConnex (September 2026); AllAfrica on the INFLU'PRENEUR program (February 2026).*""",
     },
+    {
+        "slug": "qui-est-victor-yaovi-boimah-viyabo",
+        "lang": "fr",
+        "translation": "who-is-victor-yaovi-boimah-viyabo",
+        "title": "Qui est Victor Yaovi Boimah, alias VIYABO ?",
+        "description": "Entrepreneur du digital basé à Dakar, fondateur de Viyabo Média et d'Influence228, agent de Sanekh et Aziz Niane : le parcours de Victor Yaovi Boimah, alias VIYABO.",
+        "date": "2026-11-29",
+        "content": """**Victor Yaovi Boimah**, plus connu sous le nom de **VIYABO**, est un entrepreneur du digital basé à Dakar, au Sénégal. Fondateur de deux agences, **Viyabo Média** et **Influence228**, il accompagne les marques d'Afrique de l'Ouest dans leur communication en ligne : publicité, contenus, sites web, marketing d'influence et formations à l'intelligence artificielle.
+
+Sa ligne de conduite tient en une phrase : *« Depuis Dakar, je bâtis des ponts entre les marques et leur public. »*
+
+## Un entrepreneur du web entre Dakar et Lomé
+
+Le parcours de Victor se construit entre deux capitales : **Dakar**, où il vit et a créé sa première agence, et **Lomé**, où il a lancé son agence de marketing d'influence. Cette double présence lui permet de mener des projets dans plusieurs pays d'Afrique de l'Ouest, avec une bonne connaissance des publics, des créateurs et des codes de chaque marché.
+
+## Viyabo Média : l'agence de marketing digital
+
+En **juillet 2023**, Victor fonde **Viyabo Média**, une agence de marketing digital basée à Dakar. L'agence aide les entreprises à grandir en ligne grâce à :
+
+- la **publicité digitale** sur Meta (Facebook, Instagram), Google et TikTok ;
+- la **création de contenu**, notamment des vidéos en **motion design** ;
+- la **création de sites web** et le référencement ;
+- la **stratégie digitale** et le conseil marketing ;
+- les **formations à l'IA** pour les équipes.
+
+Parmi les entreprises accompagnées : **Coris Bank**, dont l'équipe communication a suivi une formation de trois jours sur l'IA et les vidéos en motion design, l'agence de voyage **Déclic Travel Sénégal**, la boutique **Town Shop**, l'entreprise de transit **CADIOR TRANSIT** ou encore **RH PORTAGE**.
+
+## Influence228 : connecter les marques aux bons créateurs
+
+En **juillet 2026**, Victor lance **Influence228**, une agence de marketing d'influence basée à **Lomé, au Togo**. Sa mission : connecter les marques, entreprises et institutions avec des **créateurs de contenu qualifiés**.
+
+L'agence gère tout le cycle d'une campagne : sélection des créateurs, gestion de la campagne, création de contenu et **reporting** des résultats. Des marques comme **Moneco** et **Kaera Cosmétique** lui font déjà confiance.
+
+## Une expérience solide dans l'influence
+
+Avant et en parallèle de ses agences, Victor a forgé son expérience sur le terrain. Depuis **septembre 2023**, il est **responsable du développement chez SENINFLUENCEURS**, une agence d'influence au Sénégal. Il y travaille sur le community management, la publicité sur les réseaux sociaux, les contenus et les rapports de campagne pour des marques comme **Orange Sénégal** et **Canal+**.
+
+D'octobre 2024 à octobre 2025, il a aussi été **responsable communication marketing** en freelance pour **Boutik Proximité**, en charge de la communication digitale et de la publicité en ligne.
+
+## Agent de deux légendes de la comédie sénégalaise
+
+Depuis **septembre 2025**, Victor est l'**agent de Sanekh et d'Aziz Niane**, deux figures incontournables de l'humour au Sénégal. Il gère leurs partenariats avec les marques et leurs collaborations.
+
+Ce rôle lui donne un avantage rare : il connaît le marketing d'influence **des deux côtés**, celui des marques qui cherchent de la visibilité, et celui des talents qui la créent.
+
+## Ce que Victor propose aux marques
+
+- **Marketing d'influence** : campagnes avec des créateurs au Togo, au Sénégal et en Afrique de l'Ouest.
+- **Publicité en ligne** : campagnes Facebook, Instagram et TikTok.
+- **Motion design** : vidéos publicitaires et contenus animés pour les réseaux sociaux.
+- **Sites web et SEO** : sites vitrines, pages « lien en bio », blogs optimisés pour Google.
+- **Formations IA** : former les équipes à l'intelligence artificielle et à la création de vidéos.
+- **Identité visuelle** : logos et visuels de marque.
+
+## Contacter Victor Yaovi
+
+Vous avez un projet de campagne, de contenu ou de site web ? Victor répond sur **WhatsApp au +221 77 206 36 00** et par email à **contact@viyabo.me**.
+
+Découvrez ses réalisations sur [la page Réalisations](/realisations), son parcours complet sur [la page À propos](/a-propos), ou [contactez-le directement](/contact).""",
+    },
+    {
+        "slug": "who-is-victor-yaovi-boimah-viyabo",
+        "lang": "en",
+        "translation": "qui-est-victor-yaovi-boimah-viyabo",
+        "title": "Who Is Victor Yaovi Boimah, aka VIYABO?",
+        "description": "Dakar-based digital entrepreneur, founder of Viyabo Média and Influence228, agent of Sanekh and Aziz Niane: the story of Victor Yaovi Boimah, aka VIYABO.",
+        "date": "2026-11-29",
+        "content": """**Victor Yaovi Boimah**, better known as **VIYABO**, is a digital entrepreneur based in Dakar, Senegal. As the founder of two agencies, **Viyabo Média** and **Influence228**, he helps West African brands with their online communication: advertising, content, websites, influencer marketing and artificial intelligence training.
+
+His approach fits in one sentence: *"From Dakar, I build bridges between brands and their audience."*
+
+## A web entrepreneur between Dakar and Lomé
+
+Victor's journey spans two capitals: **Dakar**, where he lives and founded his first agency, and **Lomé**, where he launched his influencer marketing agency. This dual presence lets him run projects across several West African countries, with a solid understanding of each market's audiences, creators and culture.
+
+## Viyabo Média: the digital marketing agency
+
+In **July 2023**, Victor founded **Viyabo Média**, a digital marketing agency based in Dakar. The agency helps businesses grow online through:
+
+- **digital advertising** on Meta (Facebook, Instagram), Google and TikTok;
+- **content creation**, especially **motion design** videos;
+- **website creation** and SEO;
+- **digital strategy** and marketing consulting;
+- **AI training** for teams.
+
+Clients include **Coris Bank**, whose communication team took a three-day training on AI and motion design videos, the travel agency **Déclic Travel Sénégal**, the retailer **Town Shop**, the freight forwarding company **CADIOR TRANSIT** and **RH PORTAGE**.
+
+## Influence228: connecting brands with the right creators
+
+In **July 2026**, Victor launched **Influence228**, an influencer marketing agency based in **Lomé, Togo**. Its mission: connecting brands, companies and institutions with **qualified content creators**.
+
+The agency handles the full campaign cycle: creator selection, campaign management, content creation and results **reporting**. Brands such as **Moneco** and **Kaera Cosmétique** already work with it.
+
+## Hands-on experience in influencer marketing
+
+Alongside his agencies, Victor has built his experience in the field. Since **September 2023**, he has been **Business Development Manager at SENINFLUENCEURS**, an influencer agency in Senegal, working on community management, social media advertising, content and campaign reports for brands such as **Orange Senegal** and **Canal+**.
+
+From October 2024 to October 2025, he was also a freelance **Marketing Communications Manager** for **Boutik Proximité**, in charge of digital communication and online advertising.
+
+## Agent for two legends of Senegalese comedy
+
+Since **September 2025**, Victor has been the **agent of Sanekh and Aziz Niane**, two leading figures of Senegalese comedy. He manages their brand partnerships and collaborations.
+
+This role gives him a rare advantage: he knows influencer marketing **from both sides**, the brands looking for visibility and the talent who create it.
+
+## What Victor offers brands
+
+- **Influencer marketing**: creator campaigns in Togo, Senegal and across West Africa.
+- **Online advertising**: Facebook, Instagram and TikTok campaigns.
+- **Motion design**: ad videos and animated content for social media.
+- **Websites and SEO**: business websites, link-in-bio pages, blogs optimized for Google.
+- **AI training**: teaching teams to use artificial intelligence and create videos.
+- **Visual identity**: logos and brand visuals.
+
+## Contact Victor Yaovi
+
+Have a campaign, content or website project? Victor answers on **WhatsApp at +221 77 206 36 00** and by email at **contact@viyabo.me**.
+
+See his work on [the Work page](/en/work), his full background on [the About page](/en/about), or [get in touch directly](/en/contact).""",
+    },
 ]
