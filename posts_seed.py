@@ -248,7 +248,7 @@ En **juillet 2023**, Victor fonde **Viyabo Média**, une agence de marketing dig
 - la **stratégie digitale** et le conseil marketing ;
 - les **formations à l'IA** pour les équipes.
 
-Parmi les entreprises accompagnées : **Coris Bank**, dont l'équipe communication a suivi une formation de trois jours sur l'IA et les vidéos en motion design, l'agence de voyage **Déclic Travel Sénégal**, la boutique **Town Shop**, l'entreprise de transit **CADIOR TRANSIT** ou encore **RH PORTAGE**.
+Parmi les entreprises accompagnées : l'agence d'influence **SENINFLUENCEURS**, dont Victor gère l'ensemble des réseaux sociaux et de la communication, **Coris Bank**, dont l'équipe communication a suivi une formation de trois jours sur l'IA et les vidéos en motion design, l'agence de voyage **Déclic Travel Sénégal**, la boutique **Town Shop**, l'entreprise de transit **CADIOR TRANSIT** ou encore **RH PORTAGE**.
 
 ## Influence228 : connecter les marques aux bons créateurs
 
@@ -308,7 +308,7 @@ In **July 2023**, Victor founded **Viyabo Média**, a digital marketing agency b
 - **digital strategy** and marketing consulting;
 - **AI training** for teams.
 
-Clients include **Coris Bank**, whose communication team took a three-day training on AI and motion design videos, the travel agency **Déclic Travel Sénégal**, the retailer **Town Shop**, the freight forwarding company **CADIOR TRANSIT** and **RH PORTAGE**.
+Clients include the influencer agency **SENINFLUENCEURS**, for which Victor manages all social media and communication, **Coris Bank**, whose communication team took a three-day training on AI and motion design videos, the travel agency **Déclic Travel Sénégal**, the retailer **Town Shop**, the freight forwarding company **CADIOR TRANSIT** and **RH PORTAGE**.
 
 ## Influence228: connecting brands with the right creators
 
@@ -342,5 +342,99 @@ This role gives him a rare advantage: he knows influencer marketing **from both 
 Have a campaign, content or website project? Victor answers on **WhatsApp at +221 77 206 36 00** and by email at **contact@viyabo.me**.
 
 See his work on [the Work page](/en/work), his full background on [the About page](/en/about), or [get in touch directly](/en/contact).""",
+    },
+    {
+        "slug": "consultant-marketing-digital-dakar",
+        "lang": "fr",
+        "translation": None,
+        "title": "Consultant en marketing digital à Dakar : quand et pourquoi faire appel à un expert ?",
+        "description": "Faut-il faire appel à un consultant en marketing digital à Dakar ? Les signes qui ne trompent pas, ce qu'il apporte et comment bien le choisir.",
+        "date": "2026-12-01",
+        "content": """Au Sénégal, presque toutes les marques sont aujourd'hui sur Facebook, Instagram ou TikTok. Pourtant, beaucoup ont le même constat : on publie, on dépense en publicité, on paie parfois des influenceurs… mais les clients ne suivent pas.
+
+Le problème vient rarement d'un manque d'efforts. Il vient d'un manque de **stratégie**. C'est exactement le rôle d'un consultant en marketing digital : prendre du recul, analyser ce qui se passe et construire un plan qui rapporte.
+
+Je suis Victor Yaovi Boimah, alias VIYABO, consultant en marketing digital et en influence basé à Dakar. Dans cet article, je vous explique quand faire appel à un consultant, ce qu'il apporte concrètement et comment bien le choisir.
+
+## Qu'est-ce qu'un consultant en marketing digital ?
+
+Un consultant en marketing digital est un expert extérieur à votre entreprise. Son rôle n'est pas seulement de « faire des posts », mais de répondre à une question simple : **comment le digital peut-il vous apporter plus de clients ?**
+
+Concrètement, il vous aide à :
+
+- comprendre où se trouvent vos clients en ligne et ce qui les fait acheter ;
+- choisir les bons réseaux sociaux et les bons formats ;
+- définir un budget publicitaire réaliste et le suivre ;
+- choisir des influenceurs qui correspondent vraiment à votre marque ;
+- mesurer les résultats et ajuster ce qui ne marche pas.
+
+La différence avec une agence classique ? Une agence exécute. Un consultant **conseille, organise et pilote** : il peut travailler avec votre équipe interne, avec vos prestataires, ou mettre en place lui-même les actions.
+
+## 5 signes qu'il est temps de faire appel à un consultant
+
+### 1. Vous publiez beaucoup, mais vous vendez peu
+
+Des likes, des vues, quelques commentaires… mais pas de messages WhatsApp ni de ventes. C'est le signe que votre contenu attire de l'attention sans convaincre. Un consultant identifie ce qui bloque entre la visibilité et l'achat.
+
+### 2. Vous dépensez en publicité sans savoir ce que ça rapporte
+
+« Booster » des publications sans objectif précis est l'erreur la plus courante. Sans ciblage, sans suivi et sans message clair, une grande partie du budget est perdue. Un consultant vous aide à dépenser moins, mais mieux.
+
+### 3. Vos campagnes d'influence ne donnent pas de résultats
+
+Choisir un influenceur uniquement pour son nombre d'abonnés est risqué. Ce qui compte, c'est son audience réelle, son engagement et sa cohérence avec votre marque. Le marketing d'influence est mon cœur de métier : c'est souvent là que les marques perdent le plus d'argent… et où elles peuvent en gagner le plus.
+
+### 4. Vous lancez un produit ou arrivez sur un nouveau marché
+
+Un lancement ne se rattrape pas. Que ce soit au Sénégal, au Togo ou ailleurs en Afrique de l'Ouest, il faut connaître le public local, ses codes et ses figures influentes. Un regard d'expert évite des erreurs coûteuses dès le départ.
+
+### 5. Votre équipe manque de temps ou de compétences digitales
+
+Votre équipe connaît votre métier, mais le digital évolue vite : nouveaux formats, algorithmes, outils d'intelligence artificielle… Un consultant peut aussi **former vos équipes** pour qu'elles deviennent autonomes. C'est ce que j'ai fait récemment avec les équipes de Coris Bank, formées à l'utilisation de l'IA dans leur travail quotidien.
+
+## Ce qu'un consultant apporte concrètement
+
+Faire appel à un consultant, ce n'est pas une dépense de plus. C'est un investissement pour que chaque franc dépensé en communication travaille pour vous.
+
+- **Un regard extérieur** : il voit ce que vous ne voyez plus, parce qu'il n'est pas dans le quotidien de l'entreprise.
+- **Une stratégie claire** : des objectifs, des priorités, un calendrier et un budget.
+- **Un réseau** : créateurs de contenu, humoristes, designers, monteurs vidéo… Un bon consultant sait qui contacter pour chaque besoin.
+- **Des résultats mesurés** : chaque action est suivie, et ce qui ne marche pas est arrêté.
+- **Un gain de temps** : vous vous concentrez sur votre métier, il s'occupe du digital.
+
+## Comment bien choisir son consultant en marketing digital à Dakar
+
+Voici les questions à poser avant de signer avec quelqu'un :
+
+1. **A-t-il travaillé avec des marques réelles ?** Demandez des références vérifiables, pas seulement de belles promesses.
+2. **Connaît-il le marché local ?** Le public sénégalais ne réagit pas comme le public européen. Humour, langues, codes culturels : tout compte.
+3. **Parle-t-il de résultats ou seulement de visibilité ?** Un bon consultant vous parle de clients, de ventes et de coût d'acquisition, pas uniquement de likes.
+4. **A-t-il un réseau de créateurs ?** Pour l'influence, c'est indispensable.
+5. **Vous explique-t-il simplement ce qu'il fait ?** Si vous ne comprenez pas sa stratégie, ce n'est pas bon signe.
+
+## Mon accompagnement en tant que consultant
+
+Depuis 2023, j'accompagne des marques en Afrique de l'Ouest dans le digital et l'influence. J'ai fondé **Viyabo Média** à Dakar et **Influence228** à Lomé, et je gère les réseaux sociaux et la communication de l'agence **SENINFLUENCEURS**, qui a mené des campagnes pour des marques comme Orange Sénégal et Canal+. Je suis aussi l'agent des humoristes **Sanekh et Aziz Niane**.
+
+Parmi les marques que j'ai accompagnées : Coris Bank, Moneco, Kaera Cosmétique, Déclic Travel Sénégal, Town Shop ou encore RH PORTAGE.
+
+Mon accompagnement se déroule en 4 étapes :
+
+1. **Audit** : j'analyse votre présence en ligne, vos contenus, vos publicités et vos concurrents.
+2. **Stratégie** : je vous propose un plan clair, avec des objectifs, des actions et un budget.
+3. **Mise en œuvre** : campagnes publicitaires, contenus, sélection d'influenceurs… avec votre équipe ou avec mon réseau.
+4. **Suivi et bilan** : je mesure les résultats et j'ajuste la stratégie.
+
+Je peux aussi former vos équipes au marketing digital et à l'intelligence artificielle.
+
+## Vous avez un projet ? Parlons-en
+
+Vous voulez plus de clients grâce au digital et à l'influence, au Sénégal ou en Afrique de l'Ouest ? Le premier échange est gratuit : expliquez-moi votre situation et je vous dirai honnêtement comment je peux vous aider.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)
+
+Pour mieux me connaître, vous pouvez aussi lire [qui est Victor Yaovi Boimah](/blog/qui-est-victor-yaovi-boimah-viyabo) et mon [guide du marketing d'influence au Togo](/blog/marketing-influence-togo-guide-2027).""",
     },
 ]
