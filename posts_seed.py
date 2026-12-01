@@ -531,4 +531,158 @@ Want more customers through digital and influencer marketing, in Senegal or acro
 
 To learn more about me, read [who is Victor Yaovi Boimah](/en/blog/who-is-victor-yaovi-boimah-viyabo) and my [guide to influencer marketing in Togo](/en/blog/influencer-marketing-togo-guide-2027).""",
     },
+    {
+        "slug": "consultant-marketing-influence-afrique-ouest",
+        "lang": "fr",
+        "translation": "influencer-marketing-consultant-west-africa",
+        "title": "Consultant en marketing d'influence en Afrique de l'Ouest : mon accompagnement, étape par étape",
+        "description": "Objectif, stratégie, choix des créateurs, contrats, contenus et rapport : comment un consultant en marketing d'influence accompagne les marques au Sénégal et au Togo.",
+        "date": "2026-12-01",
+        "content": """En Afrique de l'Ouest, les gens ne font plus seulement confiance aux publicités. Ils font confiance aux personnes qu'ils suivent chaque jour sur TikTok, Instagram, Facebook ou dans leurs statuts WhatsApp. C'est pour cela que le **marketing d'influence** est devenu l'un des moyens les plus efficaces pour faire connaître une marque au Sénégal, au Togo et dans toute la région.
+
+Mais une campagne d'influence réussie ne s'improvise pas. Choisir les bons créateurs, négocier, contrôler les contenus et mesurer les résultats demande de l'expérience. C'est le rôle d'un consultant en marketing d'influence.
+
+Je suis Victor Yaovi Boimah, alias VIYABO, consultant en marketing digital et en influence basé à Dakar, avec une équipe à Lomé. Voici comment j'accompagne les marques, étape par étape.
+
+## Pourquoi faire appel à un consultant en marketing d'influence ?
+
+Beaucoup de marques contactent directement un influenceur connu, lui envoient un produit ou un paiement… et sont déçues du résultat. Les erreurs les plus fréquentes :
+
+- choisir un créateur uniquement pour son nombre d'abonnés ;
+- ne pas vérifier si son audience correspond à la cible de la marque ;
+- donner un brief flou, ou au contraire trop rigide, qui rend le contenu artificiel ;
+- ne pas prévoir de contrat clair (délais, nombre de publications, droits d'utilisation) ;
+- ne rien mesurer, et donc ne pas savoir si la campagne a rapporté quelque chose.
+
+Un consultant vous évite ces erreurs. Il connaît les créateurs, leurs tarifs habituels, leur fiabilité et leur vraie influence sur le terrain.
+
+## Mon accompagnement, étape par étape
+
+### Étape 1 : comprendre votre objectif
+
+Tout commence par une question : que voulez-vous obtenir ? Faire connaître une nouvelle marque, lancer un produit, obtenir des téléchargements d'application, remplir un événement, augmenter les ventes ? L'objectif détermine tout le reste : le choix des créateurs, les formats, le budget et les indicateurs à suivre.
+
+### Étape 2 : construire la stratégie
+
+Je définis avec vous la cible, les plateformes prioritaires, le type de créateurs et le budget. Selon les cas, on combine :
+
+- des **micro-influenceurs**, plus proches de leur communauté et souvent plus engageants ;
+- des **créateurs plus connus**, pour toucher un large public rapidement ;
+- des **humoristes**, très puissants au Sénégal pour créer des contenus qui se partagent. Je suis d'ailleurs l'agent de **Sanekh et Aziz Niane**, deux figures majeures de la comédie sénégalaise.
+
+### Étape 3 : sélectionner les bons créateurs
+
+Je ne me fie pas au nombre d'abonnés. J'analyse l'engagement réel, la qualité des commentaires, l'âge et la localisation de l'audience, l'image du créateur et ses anciennes collaborations. Grâce à mon réseau au Sénégal et au Togo, je propose des profils fiables et adaptés à votre marque.
+
+### Étape 4 : négocier et contractualiser
+
+Je négocie les tarifs et je fixe un cadre clair : nombre de publications, formats, dates, messages clés, droits d'utilisation des contenus et conditions de paiement. Tout le monde sait ce qui est attendu, et votre budget est protégé.
+
+### Étape 5 : piloter la création des contenus
+
+Je rédige un brief qui laisse au créateur sa liberté de ton, car c'est ce qui rend le contenu crédible, tout en respectant votre image. Je relis et valide les contenus avant publication.
+
+### Étape 6 : suivre et mesurer les résultats
+
+Chaque campagne est suivie : vues, engagement, clics, codes promo, inscriptions ou ventes selon l'objectif. À la fin, vous recevez un **rapport de campagne** clair, avec ce qui a fonctionné, ce qui doit être amélioré et les créateurs à garder pour la suite.
+
+## Sénégal, Togo et toute l'Afrique de l'Ouest
+
+Je suis basé à **Dakar**, et mon équipe est à **Lomé**, où j'ai fondé l'agence **Influence228**. Cela me permet de mener des campagnes dans les deux pays, en connaissant les codes de chaque public : langues, humour, plateformes préférées et créateurs qui comptent vraiment. Pour en savoir plus sur le marché togolais, lisez mon [guide du marketing d'influence au Togo](/blog/marketing-influence-togo-guide-2027).
+
+## Quelques références
+
+En tant que Business Development Manager de l'agence **SENINFLUENCEURS**, je gère les réseaux sociaux et la communication d'une agence qui a mené des campagnes pour des marques comme Orange Sénégal et Canal+. Avec Influence228, nous travaillons notamment avec **Moneco** et **Kaera Cosmétique**. J'ai aussi accompagné Coris Bank, Déclic Travel Sénégal, Town Shop et RH PORTAGE.
+
+## Combien coûte une campagne d'influence ?
+
+Le budget dépend de vos objectifs, du nombre de créateurs, de leur notoriété et des formats choisis. Une campagne avec quelques micro-influenceurs n'a rien à voir avec une campagne nationale portée par des célébrités. Le plus simple : expliquez-moi votre projet, et je vous propose une stratégie adaptée à votre budget.
+
+## Vous voulez lancer une campagne d'influence ?
+
+Que vous soyez une marque locale, une startup ou une grande entreprise, je vous aide à trouver les bons créateurs et à obtenir des résultats mesurables. Le premier échange est gratuit.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)
+
+À lire aussi : [Consultant en marketing digital à Dakar : quand et pourquoi faire appel à un expert ?](/blog/consultant-marketing-digital-dakar)""",
+    },
+    {
+        "slug": "influencer-marketing-consultant-west-africa",
+        "lang": "en",
+        "translation": "consultant-marketing-influence-afrique-ouest",
+        "title": "Influencer marketing consultant in West Africa: my approach, step by step",
+        "description": "Goals, strategy, creator selection, contracts, content and reporting: how an influencer marketing consultant supports brands in Senegal and Togo.",
+        "date": "2026-12-01",
+        "content": """In West Africa, people no longer trust advertising alone. They trust the people they follow every day on TikTok, Instagram, Facebook or in their WhatsApp statuses. That is why **influencer marketing** has become one of the most effective ways to build a brand in Senegal, Togo and across the region.
+
+But a successful influencer campaign is never improvised. Choosing the right creators, negotiating, reviewing content and measuring results all take experience. That is the role of an influencer marketing consultant.
+
+I am Victor Yaovi Boimah, also known as VIYABO, a digital and influencer marketing consultant based in Dakar, with a team in Lomé. Here is how I support brands, step by step.
+
+## Why hire an influencer marketing consultant?
+
+Many brands contact a well-known influencer directly, send them a product or a payment… and are disappointed with the results. The most common mistakes:
+
+- choosing a creator only for their follower count;
+- not checking whether their audience matches the brand's target;
+- giving a vague brief, or one so rigid that the content feels fake;
+- having no clear contract (deadlines, number of posts, usage rights);
+- measuring nothing, and so never knowing whether the campaign paid off.
+
+A consultant helps you avoid these mistakes. They know the creators, their usual rates, their reliability and their real influence on the ground.
+
+## My approach, step by step
+
+### Step 1: understand your goal
+
+Everything starts with one question: what do you want to achieve? Build awareness for a new brand, launch a product, get app downloads, fill an event, increase sales? The goal drives everything else: the choice of creators, formats, budget and the metrics to track.
+
+### Step 2: build the strategy
+
+Together, we define the target audience, priority platforms, type of creators and budget. Depending on the case, we combine:
+
+- **micro-influencers**, closer to their community and often more engaging;
+- **better-known creators**, to reach a wide audience quickly;
+- **comedians**, extremely powerful in Senegal for creating shareable content. I am the agent of **Sanekh and Aziz Niane**, two major figures of Senegalese comedy.
+
+### Step 3: select the right creators
+
+I don't rely on follower counts. I analyse real engagement, comment quality, audience age and location, the creator's image and past collaborations. Thanks to my network in Senegal and Togo, I suggest reliable profiles that fit your brand.
+
+### Step 4: negotiate and contract
+
+I negotiate rates and set a clear framework: number of posts, formats, dates, key messages, content usage rights and payment terms. Everyone knows what is expected, and your budget is protected.
+
+### Step 5: manage content creation
+
+I write a brief that leaves creators free to use their own voice, because that is what makes content credible, while respecting your brand image. I review and approve content before it goes live.
+
+### Step 6: track and measure results
+
+Every campaign is tracked: views, engagement, clicks, promo codes, sign-ups or sales depending on the goal. At the end, you receive a clear **campaign report** showing what worked, what needs improving and which creators to keep working with.
+
+## Senegal, Togo and all of West Africa
+
+I am based in **Dakar**, and my team is in **Lomé**, where I founded the agency **Influence228**. This allows me to run campaigns in both countries while understanding each audience's codes: languages, humour, favourite platforms and the creators who really matter. To learn more about the Togolese market, read my [guide to influencer marketing in Togo](/en/blog/influencer-marketing-togo-guide-2027).
+
+## Some references
+
+As Business Development Manager at the agency **SENINFLUENCEURS**, I manage the social media and communication of an agency that has run campaigns for brands such as Orange Sénégal and Canal+. With Influence228, we work with **Moneco** and **Kaera Cosmétique**. I have also worked with Coris Bank, Déclic Travel Sénégal, Town Shop and RH PORTAGE.
+
+## How much does an influencer campaign cost?
+
+The budget depends on your goals, the number of creators, their reach and the formats chosen. A campaign with a few micro-influencers is very different from a national campaign led by celebrities. The simplest way: tell me about your project, and I will propose a strategy that fits your budget.
+
+## Want to launch an influencer campaign?
+
+Whether you are a local brand, a startup or a large company, I help you find the right creators and get measurable results. The first conversation is free.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)
+
+Also read: [Digital marketing consultant in Dakar: when and why to hire an expert](/en/blog/digital-marketing-consultant-dakar)""",
+    },
 ]
