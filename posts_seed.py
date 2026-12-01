@@ -346,7 +346,7 @@ See his work on [the Work page](/en/work), his full background on [the About pag
     {
         "slug": "consultant-marketing-digital-dakar",
         "lang": "fr",
-        "translation": None,
+        "translation": "digital-marketing-consultant-dakar",
         "title": "Consultant en marketing digital à Dakar : quand et pourquoi faire appel à un expert ?",
         "description": "Faut-il faire appel à un consultant en marketing digital à Dakar ? Les signes qui ne trompent pas, ce qu'il apporte et comment bien le choisir.",
         "date": "2026-12-01",
@@ -436,5 +436,99 @@ Vous voulez plus de clients grâce au digital et à l'influence, au Sénégal ou
 - **Ou via la page** [Contact](/contact)
 
 Pour mieux me connaître, vous pouvez aussi lire [qui est Victor Yaovi Boimah](/blog/qui-est-victor-yaovi-boimah-viyabo) et mon [guide du marketing d'influence au Togo](/blog/marketing-influence-togo-guide-2027).""",
+    },
+    {
+        "slug": "digital-marketing-consultant-dakar",
+        "lang": "en",
+        "translation": "consultant-marketing-digital-dakar",
+        "title": "Digital marketing consultant in Dakar: when and why to hire an expert",
+        "description": "Should you hire a digital marketing consultant in Dakar? The clear signs, what a consultant brings and how to choose the right one.",
+        "date": "2026-12-01",
+        "content": """In Senegal, almost every brand is now on Facebook, Instagram or TikTok. Yet many of them share the same frustration: they post, they spend on ads, they sometimes pay influencers… but customers don't follow.
+
+The problem is rarely a lack of effort. It is a lack of **strategy**. That is exactly the role of a digital marketing consultant: step back, analyse what is happening and build a plan that actually brings results.
+
+I am Victor Yaovi Boimah, also known as VIYABO, a digital marketing and influencer marketing consultant based in Dakar. In this article, I explain when to hire a consultant, what they concretely bring and how to choose the right one.
+
+## What is a digital marketing consultant?
+
+A digital marketing consultant is an expert from outside your company. Their job is not just to "post content", but to answer one simple question: **how can digital bring you more customers?**
+
+In practice, a consultant helps you:
+
+- understand where your customers are online and what makes them buy;
+- choose the right social networks and the right formats;
+- set a realistic advertising budget and track it;
+- choose influencers who truly fit your brand;
+- measure results and fix what doesn't work.
+
+What is the difference with a traditional agency? An agency executes. A consultant **advises, organises and steers**: they can work with your in-house team, with your service providers, or run the actions themselves.
+
+## 5 signs it's time to hire a consultant
+
+### 1. You post a lot, but sell very little
+
+Likes, views, a few comments… but no WhatsApp messages and no sales. This means your content gets attention without convincing. A consultant identifies what blocks the path between visibility and purchase.
+
+### 2. You spend on ads without knowing what they bring
+
+"Boosting" posts without a clear goal is the most common mistake. Without targeting, tracking and a clear message, a large part of the budget is wasted. A consultant helps you spend less, but better.
+
+### 3. Your influencer campaigns don't deliver
+
+Choosing an influencer only for their follower count is risky. What matters is their real audience, their engagement and how well they fit your brand. Influencer marketing is my core expertise: it is often where brands lose the most money… and where they can gain the most.
+
+### 4. You are launching a product or entering a new market
+
+A launch cannot be redone. Whether in Senegal, Togo or elsewhere in West Africa, you need to know the local audience, its codes and its influential voices. An expert eye helps you avoid costly mistakes from day one.
+
+### 5. Your team lacks time or digital skills
+
+Your team knows your business, but digital moves fast: new formats, algorithms, artificial intelligence tools… A consultant can also **train your teams** so they become autonomous. That is what I recently did with the teams at Coris Bank, trained to use AI in their daily work.
+
+## What a consultant concretely brings
+
+Hiring a consultant is not an extra expense. It is an investment so that every franc spent on communication works for you.
+
+- **An outside perspective**: they see what you no longer see, because they are not caught up in the company's daily routine.
+- **A clear strategy**: goals, priorities, a schedule and a budget.
+- **A network**: content creators, comedians, designers, video editors… A good consultant knows who to call for each need.
+- **Measured results**: every action is tracked, and what doesn't work is stopped.
+- **Time saved**: you focus on your business, they take care of digital.
+
+## How to choose the right digital marketing consultant in Dakar
+
+Here are the questions to ask before signing with someone:
+
+1. **Have they worked with real brands?** Ask for references you can check, not just nice promises.
+2. **Do they know the local market?** Senegalese audiences don't react like European ones. Humour, languages, cultural codes: everything matters.
+3. **Do they talk about results or only visibility?** A good consultant talks about customers, sales and acquisition cost, not just likes.
+4. **Do they have a network of creators?** For influencer marketing, it is essential.
+5. **Do they explain their work simply?** If you don't understand their strategy, that's not a good sign.
+
+## How I work as a consultant
+
+Since 2023, I have been helping brands in West Africa with digital and influencer marketing. I founded **Viyabo Média** in Dakar and **Influence228** in Lomé, and I manage the social media and communication of the agency **SENINFLUENCEURS**, which has run campaigns for brands such as Orange Sénégal and Canal+. I am also the agent of comedians **Sanekh and Aziz Niane**.
+
+Brands I have worked with include Coris Bank, Moneco, Kaera Cosmétique, Déclic Travel Sénégal, Town Shop and RH PORTAGE.
+
+My approach has 4 steps:
+
+1. **Audit**: I analyse your online presence, content, ads and competitors.
+2. **Strategy**: I propose a clear plan with goals, actions and a budget.
+3. **Execution**: ad campaigns, content, influencer selection… with your team or with my network.
+4. **Tracking and review**: I measure results and adjust the strategy.
+
+I can also train your teams in digital marketing and artificial intelligence.
+
+## Have a project? Let's talk
+
+Want more customers through digital and influencer marketing, in Senegal or across West Africa? The first conversation is free: tell me about your situation and I will honestly tell you how I can help.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)
+
+To learn more about me, read [who is Victor Yaovi Boimah](/en/blog/who-is-victor-yaovi-boimah-viyabo) and my [guide to influencer marketing in Togo](/en/blog/influencer-marketing-togo-guide-2027).""",
     },
 ]
