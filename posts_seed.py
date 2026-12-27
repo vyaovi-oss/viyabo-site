@@ -685,4 +685,302 @@ Whether you are a local brand, a startup or a large company, I help you find the
 
 Also read: [Digital marketing consultant in Dakar: when and why to hire an expert](/en/blog/digital-marketing-consultant-dakar)""",
     },
+    {
+        "slug": "campagne-influence-ne-rapporte-rien",
+        "lang": "fr",
+        "translation": "influencer-campaign-no-results",
+        "title": "Pourquoi vos campagnes d'influence ne rapportent rien (et comment corriger)",
+        "description": "Des vues mais pas de ventes ? Les 7 erreurs qui font échouer une campagne d'influence au Sénégal et en Afrique de l'Ouest, et comment les corriger.",
+        "date": "2026-12-01",
+        "content": """Vous avez payé des influenceurs, les vidéos ont fait des vues… mais vos ventes n'ont pas bougé. C'est l'une des déceptions les plus fréquentes chez les marques au Sénégal et en Afrique de l'Ouest. Résultat : beaucoup concluent que « l'influence, ça ne marche pas ».
+
+En réalité, le marketing d'influence fonctionne très bien, à condition d'éviter quelques erreurs classiques. Je suis Victor Yaovi Boimah, alias VIYABO, consultant en marketing digital et en influence à Dakar. Voici les 7 raisons pour lesquelles une campagne d'influence ne rapporte rien, et comment corriger chacune d'elles.
+
+## 1. Vous n'aviez pas d'objectif clair
+
+« On veut de la visibilité » n'est pas un objectif. Sans but précis, impossible de choisir les bons créateurs ni de savoir si la campagne a réussi.
+
+**Comment corriger :** fixez un objectif mesurable avant de commencer. Par exemple : un nombre d'inscriptions sur votre application, de messages WhatsApp reçus, de ventes avec un code promo ou de participants à un événement.
+
+## 2. Vous avez choisi l'influenceur pour son nombre d'abonnés
+
+Un grand nombre d'abonnés ne garantit rien. Certains comptes ont une audience peu engagée, située hors de votre pays, ou qui ne correspond pas du tout à votre cible.
+
+**Comment corriger :** regardez l'engagement réel (commentaires, partages, qualité des échanges), l'âge et la localisation de l'audience, et l'image du créateur. Un micro-influenceur très suivi par votre cible vaut souvent mieux qu'une célébrité dont le public ne vous concerne pas.
+
+## 3. Le contenu ressemblait à une publicité
+
+Quand un créateur lit un texte imposé par la marque, son public le sent tout de suite. Le contenu paraît faux, et l'audience décroche.
+
+**Comment corriger :** donnez un brief clair sur le message et les points obligatoires, mais laissez le créateur s'exprimer avec son ton, son humour et sa langue. C'est sa sincérité qui convainc. Au Sénégal, par exemple, un sketch d'humoriste qui intègre naturellement votre produit peut toucher bien plus qu'une publicité classique.
+
+## 4. Une seule publication, puis plus rien
+
+Une publication isolée est vite oubliée. Le public a souvent besoin de voir un produit plusieurs fois avant de passer à l'action.
+
+**Comment corriger :** prévoyez plusieurs contenus dans le temps, avec un ou plusieurs créateurs, et combinez-les avec vos propres réseaux sociaux et de la publicité ciblée pour prolonger l'effet.
+
+## 5. Vous n'avez rien mesuré
+
+Sans suivi, vous ne savez pas quel créateur a apporté des clients et lequel n'a rien rapporté. Vous risquez de refaire les mêmes erreurs à la prochaine campagne.
+
+**Comment corriger :** donnez à chaque créateur un code promo ou un lien unique, suivez les résultats pendant et après la campagne, et demandez les statistiques de chaque publication. À la fin, faites un bilan clair : ce qui a marché, ce qui n'a pas marché, et le coût de chaque client obtenu.
+
+## 6. Rien n'était prêt pour recevoir les clients
+
+C'est l'erreur la plus frustrante : la campagne fonctionne, les gens écrivent… mais personne ne répond sur WhatsApp, le site ne marche pas ou le produit est en rupture de stock.
+
+**Comment corriger :** avant de lancer la campagne, vérifiez que votre équipe peut répondre rapidement, que vos liens fonctionnent et que vous avez assez de stock. Une campagne d'influence se prépare aussi en interne.
+
+## 7. Aucun contrat clair avec les créateurs
+
+Retards, publications supprimées, contenu différent de ce qui était prévu… Sans accord écrit, vous n'avez aucun recours.
+
+**Comment corriger :** fixez par écrit le nombre de publications, les formats, les dates, la durée de mise en ligne, les droits d'utilisation des contenus et les conditions de paiement.
+
+## L'influence fonctionne, si elle est bien pilotée
+
+Le marketing d'influence n'est pas une loterie. C'est une méthode : un objectif, les bons créateurs, des contenus sincères, un suivi rigoureux et une équipe prête à convertir. C'est exactement ce que je mets en place pour les marques que j'accompagne, au Sénégal avec Viyabo Média et au Togo avec mon agence **Influence228**.
+
+Pour découvrir ma méthode en détail, lisez [mon accompagnement en marketing d'influence, étape par étape](/blog/consultant-marketing-influence-afrique-ouest).
+
+## Votre dernière campagne vous a déçu ?
+
+Parlons-en. Expliquez-moi ce que vous avez fait et les résultats obtenus : je vous dirai honnêtement ce qui a bloqué et comment faire mieux. Le premier échange est gratuit.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)""",
+    },
+    {
+        "slug": "influencer-campaign-no-results",
+        "lang": "en",
+        "translation": "campagne-influence-ne-rapporte-rien",
+        "title": "Why your influencer campaigns bring no results (and how to fix it)",
+        "description": "Views but no sales? The 7 mistakes that make influencer campaigns fail in Senegal and West Africa, and how to fix them.",
+        "date": "2026-12-01",
+        "content": """You paid influencers, the videos got views… but your sales didn't move. This is one of the most common disappointments for brands in Senegal and across West Africa. As a result, many conclude that "influencer marketing doesn't work".
+
+In reality, influencer marketing works very well, as long as you avoid a few classic mistakes. I am Victor Yaovi Boimah, also known as VIYABO, a digital and influencer marketing consultant in Dakar. Here are the 7 reasons why an influencer campaign brings no results, and how to fix each one.
+
+## 1. You had no clear goal
+
+"We want visibility" is not a goal. Without a precise objective, you cannot choose the right creators or know whether the campaign succeeded.
+
+**How to fix it:** set a measurable goal before you start. For example: a number of app sign-ups, WhatsApp messages received, sales with a promo code or event attendees.
+
+## 2. You chose the influencer for their follower count
+
+A large number of followers guarantees nothing. Some accounts have a disengaged audience, located outside your country, or completely unrelated to your target.
+
+**How to fix it:** look at real engagement (comments, shares, quality of conversations), audience age and location, and the creator's image. A micro-influencer followed closely by your target often beats a celebrity whose audience has nothing to do with you.
+
+## 3. The content looked like an ad
+
+When a creator reads a script imposed by the brand, their audience notices immediately. The content feels fake, and people tune out.
+
+**How to fix it:** give a clear brief on the message and the must-haves, but let creators speak in their own tone, humour and language. Their sincerity is what convinces. In Senegal, for example, a comedian's sketch that naturally features your product can reach far more people than a classic ad.
+
+## 4. One post, then nothing
+
+A single post is quickly forgotten. Audiences often need to see a product several times before taking action.
+
+**How to fix it:** plan several pieces of content over time, with one or more creators, and combine them with your own social media and targeted ads to extend the impact.
+
+## 5. You measured nothing
+
+Without tracking, you don't know which creator brought customers and which one brought nothing. You risk repeating the same mistakes in your next campaign.
+
+**How to fix it:** give each creator a unique promo code or link, track results during and after the campaign, and ask for the statistics of each post. At the end, write a clear review: what worked, what didn't, and the cost of each customer acquired.
+
+## 6. Nothing was ready to welcome customers
+
+This is the most frustrating mistake: the campaign works, people reach out… but nobody answers on WhatsApp, the website is down or the product is out of stock.
+
+**How to fix it:** before launching, make sure your team can respond quickly, your links work and you have enough stock. An influencer campaign is also prepared internally.
+
+## 7. No clear contract with creators
+
+Delays, deleted posts, content different from what was agreed… Without a written agreement, you have no recourse.
+
+**How to fix it:** put in writing the number of posts, formats, dates, how long posts stay online, content usage rights and payment terms.
+
+## Influencer marketing works, when it is well managed
+
+Influencer marketing is not a lottery. It is a method: a goal, the right creators, sincere content, rigorous tracking and a team ready to convert. That is exactly what I put in place for the brands I support, in Senegal with Viyabo Média and in Togo with my agency **Influence228**.
+
+To discover my method in detail, read [my influencer marketing approach, step by step](/en/blog/influencer-marketing-consultant-west-africa).
+
+## Was your last campaign disappointing?
+
+Let's talk. Tell me what you did and the results you got: I will honestly tell you what went wrong and how to do better. The first conversation is free.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)""",
+    },
+    {
+        "slug": "combien-coute-influenceur-senegal",
+        "lang": "fr",
+        "translation": "influencer-cost-senegal",
+        "title": "Combien coûte un influenceur au Sénégal en 2027 ? Tarifs en FCFA",
+        "description": "Tarifs 2027 des influenceurs au Sénégal : de 100 000 FCFA (nano) à plus de 1 000 000 FCFA (célébrité), humoristes de 2 à 5 millions. Prix, critères et FAQ.",
+        "date": "2026-12-27",
+        "content": """**En résumé :** au Sénégal, un influenceur coûte entre **100 000 FCFA** pour un nano-influenceur et **plus de 1 000 000 FCFA** pour une célébrité, par publication. Un humoriste qui intègre votre produit dans un sketch coûte entre **2 000 000 et 5 000 000 FCFA**. Le prix dépend surtout de la taille de la communauté, de l'engagement et du format demandé.
+
+Ces tarifs sont ceux que j'observe sur le terrain en tant que consultant en marketing d'influence à Dakar. Je suis Victor Yaovi Boimah, alias VIYABO, fondateur de Viyabo Média (Dakar) et d'Influence228 (Lomé), et agent des humoristes Sanekh et Aziz Niane.
+
+## Combien coûte un influenceur au Sénégal selon sa taille ?
+
+Voici les fourchettes de prix moyennes pour une publication ou une vidéo, en 2027 :
+
+- **Nano-influenceur** (moins de 10 000 abonnés) : de **100 000 à 250 000 FCFA**
+- **Micro-influenceur** (10 000 à 100 000 abonnés) : de **300 000 à 450 000 FCFA**
+- **Influenceur moyen** (100 000 à 500 000 abonnés) : de **500 000 à 700 000 FCFA**
+- **Grand influenceur ou célébrité** (plus de 500 000 abonnés) : à partir de **1 000 000 FCFA**
+- **Humoriste** (sketch avec placement de produit) : de **2 000 000 à 5 000 000 FCFA**
+
+Ces prix sont indicatifs : chaque créateur fixe ses propres tarifs.
+
+## Qu'est-ce qui fait varier le prix d'un influenceur ?
+
+Le nombre d'abonnés n'est qu'un critère parmi d'autres. Le prix change aussi selon :
+
+1. **L'engagement réel** : un créateur dont la communauté commente et partage beaucoup peut demander plus cher.
+2. **Le format** : une story, un post, une vidéo TikTok ou un sketch complet ne demandent pas le même travail.
+3. **Le nombre de publications** : un pack de plusieurs contenus revient souvent moins cher à l'unité.
+4. **L'exclusivité** : si vous interdisez au créateur de travailler avec vos concurrents pendant un temps, le prix augmente.
+5. **Les droits d'utilisation** : réutiliser la vidéo dans vos publicités se négocie en plus.
+6. **La notoriété et l'image** du créateur.
+
+## Pourquoi un humoriste coûte-t-il plus cher ?
+
+Au Sénégal, les humoristes sont parmi les créateurs les plus suivis et les plus partagés. Un sketch demande l'écriture d'un scénario, un tournage, souvent plusieurs acteurs, puis un montage. Le produit est intégré dans une histoire, ce qui le rend plus mémorable qu'une publicité classique. C'est pour cela que leurs tarifs se situent entre 2 000 000 et 5 000 000 FCFA.
+
+## Micro-influenceur ou célébrité : que choisir ?
+
+- **Pour une PME ou un premier test**, plusieurs micro-influenceurs bien choisis donnent souvent de meilleurs résultats qu'une seule célébrité : leur public est plus proche d'eux et leur parole plus crédible.
+- **Pour un lancement national ou une notoriété rapide**, une célébrité ou un humoriste touche un très large public en peu de temps.
+- **Le plus efficace** est souvent de combiner les deux : une grande figure pour lancer, des micro-influenceurs pour prolonger.
+
+## Faut-il passer par une agence d'influence ?
+
+Ce n'est pas obligatoire, mais une agence vous fait gagner du temps et de l'argent : elle connaît les créateurs fiables, négocie les tarifs, rédige les contrats, valide les contenus et mesure les résultats. En général, les frais d'agence représentent **environ 15 % du budget de la campagne**, ou un forfait selon le projet.
+
+## Comment savoir si l'investissement en vaut la peine ?
+
+Fixez un objectif avant de commencer (ventes, inscriptions, messages WhatsApp…) et donnez à chaque créateur un **code promo ou un lien unique**. Vous saurez ainsi exactement ce que chaque influenceur vous a rapporté. Pour aller plus loin, lisez [les 7 erreurs qui font échouer une campagne d'influence](/blog/campagne-influence-ne-rapporte-rien).
+
+## Questions fréquentes
+
+### Quel est le prix minimum pour travailler avec un influenceur au Sénégal ?
+
+Comptez à partir de 100 000 FCFA par publication pour un nano-influenceur (moins de 10 000 abonnés).
+
+### Combien coûte une célébrité sénégalaise sur Instagram ou TikTok ?
+
+Un grand influenceur ou une célébrité de plus de 500 000 abonnés demande généralement à partir de 1 000 000 FCFA par publication.
+
+### Combien coûte un humoriste pour une publicité au Sénégal ?
+
+Un sketch avec placement de produit coûte entre 2 000 000 et 5 000 000 FCFA, selon l'humoriste et la complexité du tournage.
+
+### Peut-on payer un influenceur avec des produits gratuits ?
+
+C'est possible avec certains nano-influenceurs, mais les créateurs professionnels demandent une rémunération. Un échange uniquement en produits donne rarement des résultats fiables.
+
+### Combien prend une agence d'influence ?
+
+Environ 15 % du budget de la campagne, ou un forfait selon le projet.
+
+## Besoin d'un devis pour votre campagne ?
+
+Expliquez-moi votre projet et votre budget : je vous propose les créateurs adaptés, au Sénégal comme au Togo. Le premier échange est gratuit.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)""",
+    },
+    {
+        "slug": "influencer-cost-senegal",
+        "lang": "en",
+        "translation": "combien-coute-influenceur-senegal",
+        "title": "How much does an influencer cost in Senegal in 2027? Prices in FCFA",
+        "description": "2027 influencer rates in Senegal: from 100,000 FCFA (nano) to over 1,000,000 FCFA (celebrity), comedians 2 to 5 million. Prices, factors and FAQ.",
+        "date": "2026-12-27",
+        "content": """**In short:** in Senegal, an influencer costs between **100,000 FCFA** for a nano-influencer and **over 1,000,000 FCFA** for a celebrity, per post. A comedian who features your product in a sketch costs between **2,000,000 and 5,000,000 FCFA**. The price mainly depends on audience size, engagement and the format requested.
+
+These are the rates I see on the ground as an influencer marketing consultant in Dakar. I am Victor Yaovi Boimah, also known as VIYABO, founder of Viyabo Média (Dakar) and Influence228 (Lomé), and agent of comedians Sanekh and Aziz Niane.
+
+## How much does an influencer cost in Senegal by size?
+
+Here are the average price ranges for one post or video in 2027:
+
+- **Nano-influencer** (under 10,000 followers): **100,000 to 250,000 FCFA**
+- **Micro-influencer** (10,000 to 100,000 followers): **300,000 to 450,000 FCFA**
+- **Mid-tier influencer** (100,000 to 500,000 followers): **500,000 to 700,000 FCFA**
+- **Top influencer or celebrity** (over 500,000 followers): from **1,000,000 FCFA**
+- **Comedian** (sketch with product placement): **2,000,000 to 5,000,000 FCFA**
+
+These prices are indicative: each creator sets their own rates.
+
+## What makes an influencer's price vary?
+
+Follower count is only one factor. The price also depends on:
+
+1. **Real engagement**: a creator whose community comments and shares a lot can charge more.
+2. **Format**: a story, a post, a TikTok video or a full sketch don't require the same work.
+3. **Number of posts**: a package of several pieces of content is often cheaper per unit.
+4. **Exclusivity**: if the creator can't work with your competitors for a period, the price goes up.
+5. **Usage rights**: reusing the video in your ads is negotiated separately.
+6. **The creator's reputation and image.**
+
+## Why does a comedian cost more?
+
+In Senegal, comedians are among the most followed and most shared creators. A sketch requires scriptwriting, filming, often several actors, then editing. The product is woven into a story, which makes it more memorable than a classic ad. That is why their rates range from 2,000,000 to 5,000,000 FCFA.
+
+## Micro-influencer or celebrity: which one to choose?
+
+- **For an SME or a first test**, several well-chosen micro-influencers often deliver better results than a single celebrity: their audience feels closer to them and trusts them more.
+- **For a national launch or fast awareness**, a celebrity or a comedian reaches a very large audience quickly.
+- **The most effective approach** is often to combine both: a big name to launch, micro-influencers to sustain.
+
+## Should you work with an influencer marketing agency?
+
+It is not mandatory, but an agency saves you time and money: it knows reliable creators, negotiates rates, writes contracts, approves content and measures results. Agency fees are usually **around 15% of the campaign budget**, or a flat fee depending on the project.
+
+## How do you know if it's worth the investment?
+
+Set a goal before you start (sales, sign-ups, WhatsApp messages…) and give each creator a **unique promo code or link**. You will know exactly what each influencer brought you. To go further, read [why influencer campaigns bring no results](/en/blog/influencer-campaign-no-results).
+
+## Frequently asked questions
+
+### What is the minimum price to work with an influencer in Senegal?
+
+Expect from 100,000 FCFA per post for a nano-influencer (under 10,000 followers).
+
+### How much does a Senegalese celebrity cost on Instagram or TikTok?
+
+A top influencer or celebrity with over 500,000 followers usually charges from 1,000,000 FCFA per post.
+
+### How much does a comedian cost for an ad in Senegal?
+
+A sketch with product placement costs between 2,000,000 and 5,000,000 FCFA, depending on the comedian and the complexity of the shoot.
+
+### Can you pay an influencer with free products?
+
+It is possible with some nano-influencers, but professional creators expect payment. A product-only exchange rarely delivers reliable results.
+
+### How much does an influencer marketing agency charge?
+
+Around 15% of the campaign budget, or a flat fee depending on the project.
+
+## Need a quote for your campaign?
+
+Tell me about your project and budget: I will suggest the right creators, in Senegal and Togo. The first conversation is free.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)""",
+    },
 ]
