@@ -983,4 +983,168 @@ Tell me about your project and budget: I will suggest the right creators, in Sen
 - **Email**: contact@viyabo.me
 - **Or through the** [Contact page](/en/contact)""",
     },
+    {
+        "slug": "trouver-influenceurs-togo",
+        "lang": "fr",
+        "translation": "find-influencers-togo",
+        "title": "Comment trouver des influenceurs au Togo ? La méthode en 5 étapes",
+        "description": "Où et comment trouver des influenceurs au Togo : TikTok, Instagram, Facebook, bouche-à-oreille ou agence à Lomé. Critères de choix, erreurs à éviter et FAQ.",
+        "date": "2026-12-27",
+        "content": """**En résumé :** pour trouver des influenceurs au Togo, vous pouvez chercher vous-même sur TikTok, Instagram et Facebook avec des hashtags locaux (#Togo, #Lomé, #228), demander des recommandations à votre réseau, ou passer par une agence d'influence basée à Lomé qui connaît déjà les créateurs fiables. Dans tous les cas, vérifiez l'engagement réel et la localisation de l'audience avant de signer.
+
+Je suis Victor Yaovi Boimah, alias VIYABO, fondateur de l'agence **Influence228** à Lomé et consultant en marketing d'influence en Afrique de l'Ouest. Voici la méthode que j'utilise pour trouver les bons créateurs au Togo.
+
+## Où trouver des influenceurs au Togo ?
+
+### 1. Sur TikTok
+
+C'est aujourd'hui l'une des plateformes les plus actives chez les jeunes Togolais. Cherchez des hashtags comme **#Togo**, **#Lomé**, **#228** ou **#TikTokTogo**, et regardez quels créateurs reviennent souvent dans les vidéos populaires de votre secteur (beauté, humour, food, mode, tech…).
+
+### 2. Sur Instagram
+
+Instagram est très utilisé pour la mode, la beauté, le lifestyle et la gastronomie. Explorez les hashtags locaux et la localisation « Lomé » pour repérer les comptes actifs.
+
+### 3. Sur Facebook
+
+Facebook reste très présent au Togo, notamment auprès d'un public plus large et plus âgé. Les pages d'humour, d'actualité et de divertissement y ont souvent de grandes communautés.
+
+### 4. Par le bouche-à-oreille
+
+Demandez à vos clients, à vos employés et à vos partenaires quels créateurs ils suivent. C'est souvent la meilleure façon de découvrir des profils proches de votre cible.
+
+### 5. Via une agence d'influence à Lomé
+
+Une agence locale dispose déjà d'un réseau de créateurs vérifiés, connaît leurs tarifs et leur sérieux, et peut lancer une campagne rapidement. C'est la solution la plus simple si vous n'avez pas le temps de chercher vous-même, ou si vous êtes une marque étrangère qui veut toucher le public togolais.
+
+## Comment choisir le bon influenceur togolais ?
+
+Une fois vos profils repérés, vérifiez 5 points :
+
+1. **L'engagement réel** : des commentaires sincères et des partages, pas seulement des « likes ».
+2. **La localisation de l'audience** : une grande partie de ses abonnés est-elle vraiment au Togo ?
+3. **La cohérence avec votre marque** : son ton, ses valeurs et ses contenus correspondent-ils à votre image ?
+4. **La langue** : selon votre cible, un créateur qui s'exprime en français, en éwé ou en mina peut faire la différence.
+5. **Ses anciennes collaborations** : a-t-il déjà travaillé avec des marques, et comment s'est-il comporté ?
+
+## Comment contacter un influenceur au Togo ?
+
+La plupart des créateurs indiquent un contact professionnel dans leur bio : un email, un numéro WhatsApp ou un manager. Présentez votre marque en quelques lignes, expliquez ce que vous attendez (format, nombre de publications, dates) et demandez ses tarifs. Prévoyez ensuite un **accord écrit** qui précise tout ce qui a été convenu.
+
+## Quelles erreurs éviter ?
+
+- Choisir un créateur uniquement pour son nombre d'abonnés.
+- Ne pas vérifier où se trouve son audience (beaucoup de comptes ont un public majoritairement à l'étranger).
+- Imposer un texte publicitaire qui enlève toute sincérité au contenu.
+- Ne rien mesurer : sans code promo ni lien suivi, impossible de savoir ce que la campagne a rapporté.
+
+Pour aller plus loin, lisez [les 7 erreurs qui font échouer une campagne d'influence](/blog/campagne-influence-ne-rapporte-rien) et mon [guide du marketing d'influence au Togo](/blog/marketing-influence-togo-guide-2027).
+
+## Questions fréquentes
+
+### Quel réseau social utiliser pour trouver des influenceurs au Togo ?
+
+TikTok, Instagram et Facebook sont les trois principaux. Le bon choix dépend de votre cible : TikTok et Instagram pour les jeunes, Facebook pour un public plus large.
+
+### Comment savoir si un influenceur togolais a de faux abonnés ?
+
+Regardez la qualité des commentaires et la régularité des vues. Un compte avec beaucoup d'abonnés mais très peu de réactions, ou des commentaires génériques, doit vous alerter.
+
+### Une marque étrangère peut-elle travailler avec des influenceurs togolais ?
+
+Oui. Le plus simple est de passer par une agence basée à Lomé, qui gère la sélection, les contrats, le paiement et le suivi sur place.
+
+### Combien coûte un influenceur ?
+
+Les tarifs varient selon la taille de la communauté et le format. Pour avoir un ordre d'idée dans la région, consultez mon article sur [le prix d'un influenceur au Sénégal](/blog/combien-coute-influenceur-senegal), ou demandez-moi un devis pour le Togo.
+
+## Vous cherchez des influenceurs au Togo ?
+
+Avec **Influence228**, mon agence à Lomé, je vous aide à trouver les créateurs adaptés à votre marque et à piloter votre campagne de A à Z. Le premier échange est gratuit.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)""",
+    },
+    {
+        "slug": "find-influencers-togo",
+        "lang": "en",
+        "translation": "trouver-influenceurs-togo",
+        "title": "How to find influencers in Togo: a 5-step method",
+        "description": "Where and how to find influencers in Togo: TikTok, Instagram, Facebook, word of mouth or an agency in Lomé. Selection criteria, mistakes to avoid and FAQ.",
+        "date": "2026-12-27",
+        "content": """**In short:** to find influencers in Togo, you can search TikTok, Instagram and Facebook yourself using local hashtags (#Togo, #Lomé, #228), ask your network for recommendations, or work with an influencer marketing agency based in Lomé that already knows reliable creators. Either way, check real engagement and audience location before signing.
+
+I am Victor Yaovi Boimah, also known as VIYABO, founder of the agency **Influence228** in Lomé and an influencer marketing consultant in West Africa. Here is the method I use to find the right creators in Togo.
+
+## Where can you find influencers in Togo?
+
+### 1. On TikTok
+
+It is one of the most active platforms among young Togolese people today. Search hashtags such as **#Togo**, **#Lomé**, **#228** or **#TikTokTogo**, and see which creators keep appearing in popular videos in your sector (beauty, comedy, food, fashion, tech…).
+
+### 2. On Instagram
+
+Instagram is widely used for fashion, beauty, lifestyle and food. Explore local hashtags and the "Lomé" location to spot active accounts.
+
+### 3. On Facebook
+
+Facebook is still very present in Togo, especially with a broader and older audience. Comedy, news and entertainment pages often have large communities there.
+
+### 4. Through word of mouth
+
+Ask your customers, employees and partners which creators they follow. It is often the best way to discover profiles close to your target audience.
+
+### 5. Through an influencer marketing agency in Lomé
+
+A local agency already has a network of vetted creators, knows their rates and reliability, and can launch a campaign quickly. It is the easiest option if you don't have time to search yourself, or if you are a foreign brand that wants to reach Togolese audiences.
+
+## How to choose the right Togolese influencer?
+
+Once you have found some profiles, check 5 points:
+
+1. **Real engagement**: genuine comments and shares, not just likes.
+2. **Audience location**: is a large share of their followers actually in Togo?
+3. **Brand fit**: do their tone, values and content match your image?
+4. **Language**: depending on your target, a creator who speaks French, Ewe or Mina can make the difference.
+5. **Past collaborations**: have they worked with brands before, and how did it go?
+
+## How to contact an influencer in Togo?
+
+Most creators list a business contact in their bio: an email, a WhatsApp number or a manager. Introduce your brand in a few lines, explain what you expect (format, number of posts, dates) and ask for their rates. Then put everything you agreed on in a **written agreement**.
+
+## What mistakes should you avoid?
+
+- Choosing a creator only for their follower count.
+- Not checking where their audience is (many accounts have a mostly foreign audience).
+- Imposing an advertising script that removes all sincerity from the content.
+- Measuring nothing: without a promo code or tracked link, you can't know what the campaign brought.
+
+To go further, read [why influencer campaigns bring no results](/en/blog/influencer-campaign-no-results) and my [guide to influencer marketing in Togo](/en/blog/influencer-marketing-togo-guide-2027).
+
+## Frequently asked questions
+
+### Which social network should you use to find influencers in Togo?
+
+TikTok, Instagram and Facebook are the three main ones. The right choice depends on your target: TikTok and Instagram for young people, Facebook for a broader audience.
+
+### How can you tell if a Togolese influencer has fake followers?
+
+Look at the quality of comments and how consistent their views are. An account with many followers but very few reactions, or generic comments, should raise a red flag.
+
+### Can a foreign brand work with Togolese influencers?
+
+Yes. The simplest way is to work with an agency based in Lomé that handles selection, contracts, payment and follow-up on the ground.
+
+### How much does an influencer cost?
+
+Rates vary with audience size and format. For an idea of prices in the region, read my article on [influencer costs in Senegal](/en/blog/influencer-cost-senegal), or ask me for a quote for Togo.
+
+## Looking for influencers in Togo?
+
+With **Influence228**, my agency in Lomé, I help you find the right creators for your brand and run your campaign from start to finish. The first conversation is free.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)""",
+    },
 ]
