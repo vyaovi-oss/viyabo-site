@@ -1147,4 +1147,392 @@ With **Influence228**, my agency in Lomé, I help you find the right creators fo
 - **Email**: contact@viyabo.me
 - **Or through the** [Contact page](/en/contact)""",
     },
+    {
+        "slug": "campagne-influence-afrique-ouest-marques-internationales",
+        "lang": "fr",
+        "translation": "influencer-marketing-west-africa-international-brands",
+        "title": "Campagne d'influence en Afrique de l'Ouest : le guide pour les marques internationales",
+        "description": "Marque étrangère ? Comment lancer une campagne d'influence au Sénégal et au Togo : spécificités du marché, étapes, partenaire local et FAQ.",
+        "date": "2026-12-29",
+        "content": """**En résumé :** pour lancer une campagne d'influence au Sénégal ou au Togo depuis l'étranger, le plus sûr est de travailler avec un partenaire local qui connaît les créateurs, les langues et les codes du public. Il sélectionne les influenceurs, négocie, signe les contrats, valide les contenus et vous envoie un rapport de résultats.
+
+Je suis Victor Yaovi Boimah, alias VIYABO, consultant en marketing d'influence, basé à Dakar avec une équipe à Lomé (agence **Influence228**). J'accompagne les marques qui veulent toucher le public d'Afrique de l'Ouest francophone.
+
+## Pourquoi faire du marketing d'influence en Afrique de l'Ouest ?
+
+En Afrique de l'Ouest, une grande partie des achats se décide sur les réseaux sociaux. Les gens suivent chaque jour des créateurs sur TikTok, Instagram, Facebook et dans leurs statuts WhatsApp, et leur font davantage confiance qu'à une publicité classique. Pour une marque étrangère, les créateurs locaux sont le moyen le plus rapide de gagner en crédibilité.
+
+## Quelles sont les spécificités du marché ?
+
+- **Les langues** : le français est la langue officielle au Sénégal et au Togo, mais le wolof (Sénégal), l'éwé et le mina (Togo) sont très présents dans les contenus.
+- **La monnaie** : les tarifs se négocient en **franc CFA (FCFA / XOF)**.
+- **Le paiement** : le mobile money est très utilisé, en plus des virements bancaires.
+- **L'humour** : au Sénégal, les humoristes sont parmi les créateurs les plus puissants pour faire connaître une marque.
+- **Le mobile d'abord** : les contenus sont surtout consommés sur smartphone, en format vertical.
+
+## Comment se déroule une campagne avec un partenaire local ?
+
+1. **Brief** : vous expliquez votre produit, votre cible et votre objectif.
+2. **Stratégie** : le partenaire propose les pays, les plateformes, les types de créateurs et le budget.
+3. **Sélection des créateurs** : vérification de l'engagement réel et de la localisation de l'audience.
+4. **Négociation et contrats** : tarifs, nombre de publications, dates, droits d'utilisation.
+5. **Contenus** : création, puis validation avant publication.
+6. **Suivi et rapport** : vues, engagement, clics, codes promo, inscriptions ou ventes.
+
+## Combien coûte une campagne ?
+
+Le budget dépend du nombre de créateurs et de leur notoriété. Pour avoir des repères, consultez mon article sur [le prix d'un influenceur au Sénégal](/blog/combien-coute-influenceur-senegal).
+
+## Questions fréquentes
+
+### Une marque étrangère peut-elle payer des influenceurs africains depuis l'étranger ?
+
+Oui, mais c'est plus simple de passer par un partenaire local, qui gère les paiements en FCFA et les contrats sur place.
+
+### Faut-il parler français pour travailler au Sénégal et au Togo ?
+
+Les contenus sont surtout en français et en langues locales. Un partenaire local fait le lien avec votre équipe, en français ou en anglais.
+
+### Combien de temps faut-il pour lancer une campagne ?
+
+Cela dépend du nombre de créateurs et des validations. Avec un brief clair, une campagne peut démarrer rapidement.
+
+## Vous voulez lancer une campagne en Afrique de l'Ouest ?
+
+Je vous aide à toucher le public du Sénégal et du Togo, de la stratégie au rapport final.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)""",
+    },
+    {
+        "slug": "influencer-marketing-west-africa-international-brands",
+        "lang": "en",
+        "translation": "campagne-influence-afrique-ouest-marques-internationales",
+        "title": 'Influencer marketing in West Africa: a guide for international brands',
+        "description": 'Foreign brand? How to run an influencer campaign in Senegal and Togo: market specifics, steps, local partner and FAQ.',
+        "date": "2026-12-29",
+        "content": """**In short:** to run an influencer campaign in Senegal or Togo from abroad, the safest option is to work with a local partner who knows the creators, the languages and the audience's codes. They select influencers, negotiate, sign contracts, approve content and send you a results report.
+
+I am Victor Yaovi Boimah, also known as VIYABO, an influencer marketing consultant based in Dakar with a team in Lomé (agency **Influence228**). I help brands reach audiences in French-speaking West Africa.
+
+## Why do influencer marketing in West Africa?
+
+In West Africa, many buying decisions happen on social media. People follow creators every day on TikTok, Instagram, Facebook and in their WhatsApp statuses, and trust them more than classic advertising. For a foreign brand, local creators are the fastest way to build credibility.
+
+## What makes this market different?
+
+- **Languages**: French is the official language in Senegal and Togo, but Wolof (Senegal), Ewe and Mina (Togo) are widely used in content.
+- **Currency**: rates are negotiated in **CFA franc (FCFA / XOF)**.
+- **Payments**: mobile money is widely used, alongside bank transfers.
+- **Humour**: in Senegal, comedians are among the most powerful creators to build a brand.
+- **Mobile first**: content is mostly consumed on smartphones, in vertical format.
+
+## How does a campaign with a local partner work?
+
+1. **Brief**: you explain your product, target audience and goal.
+2. **Strategy**: the partner suggests countries, platforms, creator types and budget.
+3. **Creator selection**: checking real engagement and audience location.
+4. **Negotiation and contracts**: rates, number of posts, dates, usage rights.
+5. **Content**: creation, then approval before publishing.
+6. **Tracking and report**: views, engagement, clicks, promo codes, sign-ups or sales.
+
+## How much does a campaign cost?
+
+The budget depends on the number of creators and their reach. For benchmarks, read my article on [influencer costs in Senegal](/en/blog/influencer-cost-senegal).
+
+## Frequently asked questions
+
+### Can a foreign brand pay African influencers from abroad?
+
+Yes, but it is simpler to work with a local partner who handles payments in FCFA and contracts on the ground.
+
+### Do you need to speak French to work in Senegal and Togo?
+
+Content is mostly in French and local languages. A local partner bridges the gap with your team, in French or English.
+
+### How long does it take to launch a campaign?
+
+It depends on the number of creators and approvals. With a clear brief, a campaign can start quickly.
+
+## Want to launch a campaign in West Africa?
+
+I help you reach audiences in Senegal and Togo, from strategy to final report.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)""",
+    },
+    {
+        "slug": "lancer-marque-senegal-marketing-digital",
+        "lang": "fr",
+        "translation": "launch-brand-senegal-digital-marketing",
+        "title": 'Lancer sa marque au Sénégal : le guide du marketing digital pour les entreprises étrangères',
+        "description": 'Comment une entreprise étrangère peut lancer sa marque au Sénégal : public, réseaux sociaux, WhatsApp, influenceurs, publicité et erreurs à éviter.',
+        "date": "2026-12-29",
+        "content": """**En résumé :** pour lancer une marque au Sénégal, il faut comprendre le public local, choisir les bons réseaux sociaux (TikTok, Instagram, Facebook, WhatsApp), adapter son message à la culture et aux langues, s'appuyer sur des créateurs de contenu locaux et mesurer chaque action. Un consultant ou une agence locale vous fait gagner beaucoup de temps.
+
+Je suis Victor Yaovi Boimah, alias VIYABO, consultant en marketing digital et en influence à Dakar, fondateur de Viyabo Média.
+
+## Pourquoi le Sénégal intéresse-t-il les marques étrangères ?
+
+Le Sénégal est une porte d'entrée vers l'Afrique de l'Ouest francophone, avec Dakar comme grand centre économique. Le public est jeune, connecté sur smartphone et très actif sur les réseaux sociaux, ce qui permet à une nouvelle marque de se faire connaître rapidement grâce au digital.
+
+## Quelles sont les étapes pour lancer sa marque ?
+
+### 1. Comprendre son public
+
+Qui achète votre produit ? Quel âge, quelle ville, quel budget ? Le public de Dakar n'a pas les mêmes habitudes que celui des autres régions.
+
+### 2. Choisir les bons canaux
+
+- **TikTok et Instagram** pour toucher les jeunes.
+- **Facebook** pour un public plus large.
+- **WhatsApp** pour la relation client et la vente : beaucoup de clients préfèrent écrire directement à la marque.
+
+### 3. Adapter son message
+
+Traduire ne suffit pas. Le ton, l'humour, les références et parfois la langue (français ou wolof) doivent être adaptés au public sénégalais.
+
+### 4. Travailler avec des créateurs locaux
+
+Les influenceurs et les humoristes donnent de la crédibilité à une marque nouvelle. Lisez [combien coûte un influenceur au Sénégal](/blog/combien-coute-influenceur-senegal).
+
+### 5. Lancer de la publicité ciblée
+
+Des campagnes sur Meta (Facebook, Instagram) et TikTok permettent de toucher précisément votre cible, avec un budget maîtrisé.
+
+### 6. Mesurer et ajuster
+
+Suivez les messages, les clics et les ventes. Gardez ce qui marche, arrêtez le reste.
+
+## Quelles erreurs éviter ?
+
+- Copier une campagne européenne ou asiatique sans l'adapter.
+- Négliger WhatsApp, alors que c'est souvent là que se fait la vente.
+- Choisir des influenceurs uniquement pour leur nombre d'abonnés.
+- Ne pas prévoir d'équipe pour répondre rapidement aux clients.
+
+## Questions fréquentes
+
+### Faut-il une entreprise locale pour faire du marketing au Sénégal ?
+
+Pas forcément pour communiquer. Un partenaire local peut gérer les campagnes et les créateurs pour vous. Pour vendre sur place, renseignez-vous sur les démarches administratives.
+
+### Quel réseau social est le plus utilisé au Sénégal ?
+
+TikTok, Facebook, Instagram et WhatsApp sont tous très utilisés. Le bon choix dépend de votre cible.
+
+### Une marque étrangère peut-elle travailler avec des humoristes sénégalais ?
+
+Oui. Je suis l'agent des humoristes Sanekh et Aziz Niane, et je peux organiser ce type de collaboration.
+
+## Vous voulez lancer votre marque au Sénégal ?
+
+Je vous accompagne de la stratégie à la mise en œuvre : réseaux sociaux, publicité, influenceurs et humoristes.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)""",
+    },
+    {
+        "slug": "launch-brand-senegal-digital-marketing",
+        "lang": "en",
+        "translation": "lancer-marque-senegal-marketing-digital",
+        "title": 'How to launch a brand in Senegal: a digital marketing guide for foreign companies',
+        "description": 'How a foreign company can launch its brand in Senegal: audience, social media, WhatsApp, influencers, ads and mistakes to avoid.',
+        "date": "2026-12-29",
+        "content": """**In short:** to launch a brand in Senegal, you need to understand the local audience, choose the right social networks (TikTok, Instagram, Facebook, WhatsApp), adapt your message to the culture and languages, rely on local content creators and measure every action. A local consultant or agency saves you a lot of time.
+
+I am Victor Yaovi Boimah, also known as VIYABO, a digital and influencer marketing consultant in Dakar and founder of Viyabo Média.
+
+## Why are foreign brands interested in Senegal?
+
+Senegal is a gateway to French-speaking West Africa, with Dakar as a major economic hub. The audience is young, smartphone-connected and very active on social media, which allows a new brand to become known quickly through digital channels.
+
+## What are the steps to launch your brand?
+
+### 1. Understand your audience
+
+Who buys your product? What age, which city, what budget? Audiences in Dakar don't have the same habits as in other regions.
+
+### 2. Choose the right channels
+
+- **TikTok and Instagram** to reach young people.
+- **Facebook** for a broader audience.
+- **WhatsApp** for customer service and sales: many customers prefer to message the brand directly.
+
+### 3. Adapt your message
+
+Translation is not enough. Tone, humour, references and sometimes language (French or Wolof) must be adapted to Senegalese audiences.
+
+### 4. Work with local creators
+
+Influencers and comedians give credibility to a new brand. Read [how much an influencer costs in Senegal](/en/blog/influencer-cost-senegal).
+
+### 5. Run targeted ads
+
+Campaigns on Meta (Facebook, Instagram) and TikTok let you reach your target precisely, with a controlled budget.
+
+### 6. Measure and adjust
+
+Track messages, clicks and sales. Keep what works, stop the rest.
+
+## What mistakes should you avoid?
+
+- Copying a European or Asian campaign without adapting it.
+- Ignoring WhatsApp, where sales often happen.
+- Choosing influencers only for their follower count.
+- Not having a team ready to reply to customers quickly.
+
+## Frequently asked questions
+
+### Do you need a local company to do marketing in Senegal?
+
+Not necessarily to communicate. A local partner can run campaigns and manage creators for you. To sell locally, check the administrative requirements.
+
+### Which social network is most used in Senegal?
+
+TikTok, Facebook, Instagram and WhatsApp are all widely used. The right choice depends on your target audience.
+
+### Can a foreign brand work with Senegalese comedians?
+
+Yes. I am the agent of comedians Sanekh and Aziz Niane and can arrange this type of collaboration.
+
+## Want to launch your brand in Senegal?
+
+I support you from strategy to execution: social media, ads, influencers and comedians.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)""",
+    },
+    {
+        "slug": "partenaire-marketing-local-afrique-francophone",
+        "lang": "fr",
+        "translation": "local-marketing-partner-francophone-africa",
+        "title": 'Comment trouver un partenaire marketing fiable en Afrique francophone ?',
+        "description": 'Les critères pour choisir un partenaire marketing et influence en Afrique francophone (Sénégal, Togo) : références, terrain, créateurs, résultats.',
+        "date": "2026-12-29",
+        "content": """**En résumé :** pour trouver un partenaire marketing fiable en Afrique francophone, vérifiez ses références réelles, sa présence sur le terrain, son réseau de créateurs, sa capacité à mesurer les résultats et sa communication. Un bon partenaire local devient vos yeux et vos mains sur place.
+
+Je suis Victor Yaovi Boimah, alias VIYABO, consultant en marketing digital et en influence. Je suis basé à Dakar (Sénégal), avec une équipe à Lomé (Togo), et je travaille avec des marques locales et étrangères.
+
+## Pourquoi avoir besoin d'un partenaire local ?
+
+Gérer une campagne à distance, sans connaître les créateurs, les langues ni les habitudes du public, est risqué. Un partenaire local :
+- connaît les créateurs fiables et leurs vrais tarifs ;
+- adapte vos messages à la culture locale ;
+- gère les contrats et les paiements en FCFA ;
+- est présent sur le terrain pour les tournages et les événements ;
+- vous envoie des rapports clairs.
+
+## Quels critères pour choisir ?
+
+1. **Des références vérifiables** : demandez des exemples de campagnes et des contacts de clients.
+2. **Une vraie présence locale** : une équipe sur place, pas seulement une adresse.
+3. **Un réseau de créateurs** : influenceurs, humoristes, créateurs de contenu.
+4. **La mesure des résultats** : codes promo, liens suivis, rapports chiffrés.
+5. **Une communication claire** : réponses rapides, en français et si possible en anglais.
+6. **Des avis clients** : sur des plateformes comme Clutch ou Sortlist, ou sur LinkedIn.
+
+## Agence internationale ou partenaire local ?
+
+- **Une agence internationale** coordonne plusieurs pays, mais sous-traite souvent l'exécution à des partenaires locaux.
+- **Un partenaire local** est plus proche du terrain, plus réactif, et souvent plus économique.
+- Beaucoup de marques combinent les deux : une agence globale pour la stratégie, un partenaire local pour l'exécution.
+
+## Comment démarrer la collaboration ?
+
+1. Un premier échange pour présenter votre marque et vos objectifs.
+2. Une proposition de stratégie et de budget.
+3. Un **projet test** sur un pays ou quelques créateurs.
+4. Un bilan, puis le passage à plus grande échelle si les résultats sont bons.
+
+## Questions fréquentes
+
+### Comment vérifier qu'une agence africaine est fiable ?
+
+Demandez des références de clients, des exemples de campagnes et des rapports de résultats. Vérifiez aussi ses avis en ligne et sa présence sur LinkedIn.
+
+### Peut-on travailler en anglais avec un partenaire en Afrique francophone ?
+
+Oui, de nombreux partenaires échangent en français et en anglais avec les marques étrangères.
+
+### Quels pays couvre un partenaire basé au Sénégal et au Togo ?
+
+Principalement le Sénégal et le Togo, avec des possibilités dans d'autres pays d'Afrique de l'Ouest francophone grâce au réseau.
+
+## Vous cherchez un partenaire au Sénégal ou au Togo ?
+
+Avec Viyabo Média (Dakar) et Influence228 (Lomé), je deviens votre partenaire sur le terrain. Le premier échange est gratuit.
+
+- **WhatsApp** : [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email** : contact@viyabo.me
+- **Ou via la page** [Contact](/contact)""",
+    },
+    {
+        "slug": "local-marketing-partner-francophone-africa",
+        "lang": "en",
+        "translation": "partenaire-marketing-local-afrique-francophone",
+        "title": 'How to find a reliable marketing partner in French-speaking Africa',
+        "description": 'How to choose a marketing and influencer partner in French-speaking Africa (Senegal, Togo): references, local presence, creators, results.',
+        "date": "2026-12-29",
+        "content": """**In short:** to find a reliable marketing partner in French-speaking Africa, check their real references, on-the-ground presence, creator network, ability to measure results and communication. A good local partner becomes your eyes and hands on the ground.
+
+I am Victor Yaovi Boimah, also known as VIYABO, a digital and influencer marketing consultant. I am based in Dakar (Senegal), with a team in Lomé (Togo), and I work with both local and foreign brands.
+
+## Why do you need a local partner?
+
+Running a campaign remotely, without knowing the creators, languages or audience habits, is risky. A local partner:
+- knows reliable creators and their real rates;
+- adapts your messages to local culture;
+- handles contracts and payments in FCFA;
+- is on the ground for shoots and events;
+- sends you clear reports.
+
+## What criteria should you use to choose?
+
+1. **Verifiable references**: ask for campaign examples and client contacts.
+2. **Real local presence**: a team on the ground, not just an address.
+3. **A creator network**: influencers, comedians, content creators.
+4. **Measured results**: promo codes, tracked links, reports with figures.
+5. **Clear communication**: fast replies, in French and ideally in English.
+6. **Client reviews**: on platforms such as Clutch or Sortlist, or on LinkedIn.
+
+## International agency or local partner?
+
+- **An international agency** coordinates several countries but often subcontracts execution to local partners.
+- **A local partner** is closer to the ground, more responsive and often more cost-effective.
+- Many brands combine both: a global agency for strategy, a local partner for execution.
+
+## How to start working together?
+
+1. A first call to present your brand and goals.
+2. A strategy and budget proposal.
+3. A **pilot project** in one country or with a few creators.
+4. A review, then scaling up if the results are good.
+
+## Frequently asked questions
+
+### How can you check that an African agency is reliable?
+
+Ask for client references, campaign examples and results reports. Also check its online reviews and LinkedIn presence.
+
+### Can you work in English with a partner in French-speaking Africa?
+
+Yes, many partners work with foreign brands in both French and English.
+
+### Which countries does a partner based in Senegal and Togo cover?
+
+Mainly Senegal and Togo, with options in other French-speaking West African countries through its network.
+
+## Looking for a partner in Senegal or Togo?
+
+With Viyabo Média (Dakar) and Influence228 (Lomé), I become your partner on the ground. The first conversation is free.
+
+- **WhatsApp**: [+221 77 206 36 00](https://wa.me/221772063600)
+- **Email**: contact@viyabo.me
+- **Or through the** [Contact page](/en/contact)""",
+    },
 ]
